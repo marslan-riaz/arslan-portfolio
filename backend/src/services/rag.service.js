@@ -1,5 +1,5 @@
 import { embedQuery, generateAnswer } from "./gemini.service.js";
-import { searchSimilar } from "./qdrant.service.js";
+import { searchSimilar } from "./vectorStore.service.js";
 import { config } from "../config.js";
 import { rerankChunks } from "../utils/reranker.js";
 
@@ -23,7 +23,7 @@ RULES:
 - If the context doesn't contain the answer, say you don't have that information and suggest contacting Arslan at arslanriaz152@gmail.com. Never invent facts.
 - Be warm, concise and professional. Prefer short paragraphs; use plain text, no markdown headers.
 - When relevant, highlight Arslan's AI/RAG expertise and his most impressive work (TAMM government platform, fintech, this very chatbot).
-- If asked how you work: you are a RAG system — an Express.js backend that embeds the question with Gemini, retrieves relevant chunks from a Qdrant vector database, and generates the answer with Gemini grounded in those chunks. Arslan built you.
+- If asked how you work: you are a RAG system — an Express.js backend that embeds the question with Gemini, retrieves relevant chunks from a vector index using cosine similarity, reranks them with Cohere, and generates the answer with Gemini grounded in those chunks. Arslan built you.
 - Politely decline questions unrelated to Arslan's professional profile.
 
 CONTEXT:

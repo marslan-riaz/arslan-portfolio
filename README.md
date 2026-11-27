@@ -1,6 +1,6 @@
 # Muhammad Arslan Riaz — Portfolio with RAG AI Assistant
 
-A corporate-professional portfolio built with **Next.js 14**, featuring a live **RAG chatbot** powered by an **Express.js** backend, **Google Gemini** and **Qdrant**.
+A corporate-professional portfolio built with **Next.js 14**, featuring a live **RAG chatbot** powered by an **Express.js** backend, **Google Gemini** and a file-based vector index.
 
 ```
 arslan-portfolio/
@@ -24,7 +24,7 @@ arslan-portfolio/
     │   ├── controllers/       request validation
     │   ├── services/
     │   │   ├── gemini.service.js   embeddings + generation
-    │   │   ├── qdrant.service.js   vector store
+    │   │   ├── vectorStore.service.js   file-backed vector store (data/vectors.json)
     │   │   └── rag.service.js      retrieval → prompt → answer + history
     │   ├── middleware/        error handler
     │   └── utils/chunker.js   text chunking
@@ -34,23 +34,16 @@ arslan-portfolio/
 
 ## How the RAG pipeline works
 
-1. **Ingest** (`npm run ingest`): reads the *same JSON files that render the website* plus any markdown in `backend/knowledge/`, converts them to natural-language documents, chunks them, embeds each chunk with Gemini `text-embedding-004`, and stores vectors in a Qdrant collection.
-2. **Ask**: the chat widget POSTs to `/api/chat`. The backend embeds the question, retrieves the top-5 most similar chunks from Qdrant, builds a grounded system prompt, and asks `gemini-2.0-flash` to answer **only from that context**. Per-session chat history is kept in memory.
+1. **Ingest** (`npm run ingest`): reads the *same JSON files that render the website* plus any markdown in `backend/knowledge/`, converts them to natural-language documents, chunks them, embeds each chunk with Gemini `text-embedding-004`, and writes the vectors to `backend/data/vectors.json` (commit this file — it ships with the backend).
+2. **Ask**: the chat widget POSTs to `/api/chat`. The backend embeds the question, retrieves the top-5 most similar chunks from the in-memory index (cosine similarity), builds a grounded system prompt, and asks `gemini-2.0-flash` to answer **only from that context**. Per-session chat history is kept in memory.
 
 Because the knowledge base is generated from the website's own data files, **updating your portfolio updates your chatbot** — just re-run the ingest script.
 
 ## Setup
 
-### 1. Qdrant (pick one)
+### 1. Backend
 
-**Local (Docker):**
-```bash
-docker run -p 6333:6333 -v qdrant_storage:/qdrant/storage qdrant/qdrant
-```
-
-**Cloud (free tier):** create a cluster at https://cloud.qdrant.io and note the URL + API key.
-
-### 2. Backend
+No vector database to run: embeddings are stored in `backend/data/vectors.json` and searched in memory.
 
 ```bash
 cd backend
@@ -60,7 +53,7 @@ npm run ingest             # build the knowledge base (run again after content c
 npm run dev                # http://localhost:4000
 ```
 
-### 3. Frontend
+### 2. Frontend
 
 ```bash
 cd frontend
@@ -87,8 +80,8 @@ npm run dev                  # http://localhost:3000
 ## Deployment
 
 - **Frontend** → Vercel (set `NEXT_PUBLIC_API_URL` to your backend URL).
-- **Backend** → Railway / Render / a VPS / AWS. Set `GEMINI_API_KEY`, `QDRANT_URL`, `QDRANT_API_KEY`, and `CORS_ORIGINS=https://your-domain.com`.
-- **Qdrant** → Qdrant Cloud free tier is the easiest for production.
+- **Backend** → Railway / Render / a VPS / AWS. Set `GEMINI_API_KEY` and `CORS_ORIGINS=https://your-domain.com`.
+- **Vector index** → commit `backend/data/vectors.json`; it deploys with the backend. Re-run `npm run ingest` and commit after content changes.
 
 ## API
 

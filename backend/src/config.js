@@ -1,4 +1,8 @@
 import "dotenv/config";
+import { resolve, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
 
 export const config = {
   port: Number(process.env.PORT) || 4000,
@@ -17,10 +21,11 @@ export const config = {
       maxHistoryTurns: 6, // chat turns kept per session
     },
 
-  qdrant: {
-    url: process.env.QDRANT_URL || "http://localhost:6333",
-    apiKey: process.env.QDRANT_API_KEY || undefined,
-    collection: process.env.QDRANT_COLLECTION || "portfolio_knowledge",
+  vectorStore: {
+    // JSON file holding the embedded knowledge base (built by `npm run ingest`)
+    path: process.env.VECTOR_INDEX_PATH
+      ? resolve(process.env.VECTOR_INDEX_PATH)
+      : resolve(__dirname, "../data/vectors.json"),
   },
 
   rag: {

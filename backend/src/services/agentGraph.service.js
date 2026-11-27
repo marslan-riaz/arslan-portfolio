@@ -1,6 +1,6 @@
 import { StateGraph, START, END } from "@langchain/langgraph"
 import { embedQuery, generateAnswer } from "./gemini.service"
-import { searchSimilar } from "./qdrant.service";
+import { searchSimilar } from "./vectorStore.service.js";
 import { rerankChunks } from "./retrieval.service";
 // const {embedQuery}
 

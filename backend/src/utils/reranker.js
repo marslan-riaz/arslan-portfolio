@@ -1,7 +1,7 @@
 import {  CohereClient } from "cohere-ai";
 
 const cohere = new CohereClient({
-  apiKey: process.env.COHERE_API_KEY,
+  token: process.env.COHERE_API_KEY,
 });
 
 export async function rerankChunks(query, chunks, topN = 3) {
@@ -10,12 +10,12 @@ export async function rerankChunks(query, chunks, topN = 3) {
     const response = await cohere.rerank({
       model: "rerank-english-v3.0",
       query,
-      documents: chunks.amp((x)=> x.text),
+      documents: chunks.map((x) => x.text),
       topN,
     });
     return response.results.map((result) => ({
       ...chunks[result.index],
-      relavanceScore: result.relevanceScore,
+      relevanceScore: result.relevanceScore,
     }));
   } catch (error) {
     console.error("Error reranking chunks:", error.message);

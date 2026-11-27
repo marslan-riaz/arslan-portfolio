@@ -8,10 +8,10 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { resolve, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { randomUUID } from "node:crypto";
 import { assertConfig } from "../src/config.js";
 import { embedTexts } from "../src/services/gemini.service.js";
-import { recreateCollection, upsertPoints } from "../src/services/qdrant.service.js";
+import { saveIndex } from "../src/services/vectorStore.service.js";
+import { config } from "../src/config.js";
 import { chunkText } from "../src/utils/chunker.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -87,23 +87,17 @@ async function main() {
   );
   console.log(`→ ${docs.length} documents → ${chunks.length} chunks`);
 
-  console.log("→ Recreating Qdrant collection …");
-  await recreateCollection();
-
+  const points = [];
   const BATCH = 50;
   for (let i = 0; i < chunks.length; i += BATCH) {
     const batch = chunks.slice(i, i + BATCH);
     const vectors = await embedTexts(batch.map((c) => c.text));
-    await upsertPoints(
-      batch.map((c, j) => ({
-        id: randomUUID(),
-        vector: vectors[j],
-        payload: { text: c.text, source: c.source },
-      }))
-    );
+    batch.forEach((c, j) => points.push({ text: c.text, source: c.source, vector: vectors[j] }));
     console.log(`  embedded ${Math.min(i + BATCH, chunks.length)}/${chunks.length}`);
   }
 
+  saveIndex(points);
+  console.log(`→ Wrote ${points.length} vectors to ${config.vectorStore.path}`);
   console.log("✓ Ingestion complete. The chatbot now knows your latest content.");
 }
 

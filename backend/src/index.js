@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import { config, assertConfig } from "./config.js";
+import { indexSize } from "./services/vectorStore.service.js";
 import chatRoutes from "./routes/chat.routes.js";
 import triageRoutes from "./routes/triage.routes.js";
 import { errorHandler } from "./middleware/errorHandler.js";
@@ -33,6 +34,6 @@ app.use(errorHandler);
 
 app.listen(config.port, () => {
   console.log(`✓ RAG backend running on http://localhost:${config.port}`);
-  console.log(`  Qdrant: ${config.qdrant.url} (collection: ${config.qdrant.collection})`);
+  console.log(`  Vector index: ${config.vectorStore.path} (${indexSize()} chunks)`);
   console.log(`  Models: ${config.gemini.chatModel} + ${config.gemini.embeddingModel}`);
 });
