@@ -9,6 +9,8 @@ type ActionStatus = "pending" | "working" | "done" | "cancelled" | "failed" | "e
 type PendingAction = {
   id: string;
   type: "email" | "call";
+  /** "draft": the visitor sends it from their own email app; otherwise the server sends it on Confirm. */
+  delivery?: "draft";
   details: Record<string, string>;
   status?: ActionStatus;
 };
@@ -62,7 +64,7 @@ const SUGGESTIONS = [
 
 const WELCOME: Message = {
   role: "assistant",
-  content: `Hi! I'm ${FIRST_NAME}'s AI agent. Ask me about his projects, skills or experience, or I can email him or ask him to call you back on your behalf.`,
+  content: `Hi! I'm ${FIRST_NAME}'s AI agent. Ask me about his projects, skills or experience, or I can help you get in touch with him.`,
 };
 
 export default function ChatWidget() {
@@ -97,7 +99,7 @@ export default function ChatWidget() {
         setMessages((m) => [
           // A new proposal replaces any older unconfirmed one of the same type.
           ...m.map((msg) =>
-            incoming && msg.action?.type === incoming.type && msg.action.status === "pending"
+            incoming && !msg.action?.delivery && msg.action?.type === incoming.type && msg.action.status === "pending"
               ? { ...msg, action: { ...msg.action, status: "replaced" as ActionStatus } }
               : msg
           ),
@@ -235,7 +237,12 @@ export default function ChatWidget() {
                 >
                   {m.content}
                 </div>
-                {m.action && <ActionCard action={m.action} onDecide={decide} />}
+                {m.action &&
+                  (m.action.delivery === "draft" ? (
+                    <DraftCard action={m.action} />
+                  ) : (
+                    <ActionCard action={m.action} onDecide={decide} />
+                  ))}
               </div>
             ))}
             {messages.length === 1 && !loading && (
@@ -356,6 +363,63 @@ function ActionCard({
           </button>
         </div>
       )}
+    </div>
+  );
+}
+
+/** Draft emails: the visitor sends them from their own email app, so nothing is claimed as sent. */
+function DraftCard({ action }: { action: PendingAction }) {
+  const [state, setState] = useState<"ready" | "opened" | "copied">("ready");
+  const d = action.details;
+  const signature = [d.senderName, d.company, d.senderEmail].filter(Boolean).join("\n");
+  const body = `${d.message}\n\n${signature}`;
+  const mailto = `mailto:${site.email}?subject=${encodeURIComponent(d.subject ?? "")}&body=${encodeURIComponent(body)}`;
+  const fields = Object.entries({ To: site.email, ...d }).filter(([k, v]) => v && k !== "senderEmail");
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(`To: ${site.email}\nSubject: ${d.subject}\n\n${body}`);
+      setState("copied");
+    } catch {
+      /* clipboard blocked: the visitor can still select the text */
+    }
+  };
+
+  return (
+    <div className="mt-2 w-[85%] rounded-xl border border-line bg-white p-3.5 text-sm shadow-sm">
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <p className="font-display font-semibold text-ink">Email to {FIRST_NAME}</p>
+        <span
+          className={`rounded-full px-2 py-0.5 font-mono text-[10px] ${
+            state === "ready" ? "bg-brand-soft text-brand" : "bg-emerald-50 text-emerald-700"
+          }`}
+        >
+          {state === "ready" ? "Ready to send" : state === "opened" ? "Opened in your email app" : "Copied"}
+        </span>
+      </div>
+      <dl className="space-y-1.5">
+        {fields.map(([k, v]) => (
+          <div key={k}>
+            <dt className="font-mono text-[10px] uppercase tracking-wide text-steel">{FIELD_LABELS[k] ?? k}</dt>
+            <dd className="whitespace-pre-wrap break-words text-ink">{v}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="mt-3 flex gap-2">
+        <a
+          href={mailto}
+          onClick={() => setState("opened")}
+          className="flex-1 rounded-lg bg-brand px-3 py-2 text-center text-xs font-semibold text-white transition-colors hover:bg-brand-dark"
+        >
+          Open in email app
+        </a>
+        <button
+          onClick={copy}
+          className="rounded-lg border border-line px-3 py-2 text-xs text-steel transition-colors hover:text-ink"
+        >
+          {state === "copied" ? "Copied" : "Copy"}
+        </button>
+      </div>
     </div>
   );
 }

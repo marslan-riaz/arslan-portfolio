@@ -36,6 +36,6 @@ app.use(errorHandler);
 app.listen(config.port, () => {
   console.log(`✓ RAG backend running on http://localhost:${config.port}`);
   console.log(`  Vector index: ${config.vectorStore.path} (${indexSize()} chunks)`);
-  console.log(`  Agent actions: email ${emailConfigured() ? "live" : "demo mode"}, calls ${callConfigured() ? "live" : "demo mode"}`);
+  console.log(`  Agent actions: email ${emailConfigured() ? "sent by server" : "drafted for the visitor to send"}, calls ${callConfigured() ? "enabled" : "off (offers an email instead)"}`);
   console.log(`  Models: ${config.gemini.chatModel} + ${config.gemini.embeddingModel}`);
 });

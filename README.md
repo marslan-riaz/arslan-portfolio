@@ -41,7 +41,7 @@ arslan-portfolio/
    - `search_portfolio`: RAG retrieval (Gemini embedding → cosine search → Cohere rerank). The agent answers only from what it returns.
    - `send_email_to_arslan`: emails the owner on a visitor's behalf (SMTP via nodemailer, Reply-To set to the visitor).
    - `request_phone_call`: phones the owner via Twilio and reads out the visitor's callback request, plus an email record.
-3. **Confirm**: action tools never run on the model's say-so. The server stores a *proposed* action and the widget shows a confirmation card; only the visitor's Confirm click (`POST /api/chat/actions`) executes it. Actions can only ever reach the owner, are validated server-side, expire after 15 minutes, and are capped per conversation, per day and per IP. Without SMTP/Twilio credentials they run in a clearly labelled demo mode.
+3. **Confirm**: action tools never run on the model's say-so. The server stores a *proposed* action and the widget shows a confirmation card; only the visitor's Confirm click (`POST /api/chat/actions`) executes it. Actions can only ever reach the owner, are validated server-side, expire after 15 minutes, and are capped per conversation, per day and per IP. Without SMTP credentials the agent drafts the email instead and the visitor sends it from their own email app ("Open in email app" / Copy); without Twilio the call tool is hidden and the agent offers an email asking for a call back. Nothing is ever faked as sent.
 
 Because the knowledge base is generated from the website's own data files, **updating your portfolio updates your agent** — just re-run the ingest script.
 

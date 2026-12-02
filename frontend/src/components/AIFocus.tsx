@@ -18,7 +18,7 @@ export default function AIFocus() {
       </div>
       <div className="mt-10 rounded-xl border border-brand/30 bg-brand-soft p-6 md:flex md:items-center md:justify-between">
         <p className="font-display text-lg font-semibold text-ink">
-          The proof is on this page — the agent below searches my own RAG stack, and can email or call me on your behalf.
+          The proof is on this page — the agent below runs on my own RAG stack, and can help you get in touch with me.
         </p>
         <button
           onClick={() => openChat("How does the AI agent on this site work?")}
