@@ -1,0 +1,94 @@
+{
+  "stats": [
+    { "value": "{years}", "label": "years in production" },
+    { "value": "20+", "label": "projects shipped" },
+    { "value": "5", "label": "countries with clients" },
+    { "value": "1M+", "label": "users on platforms I built" }
+  ],
+  "featured": [
+    {
+      "context": "Personal · live demo",
+      "title": "Email Triage",
+      "description": "Sorts mail into keep, archive or review. Trusted senders skip the model.",
+      "href": "/email-triage",
+      "thumbnail": "inbox",
+      "isAI": true
+    },
+    {
+      "context": "Contract · Fintech",
+      "title": "Forex Worldwide",
+      "description": "International remittance on a serverless AWS backend.",
+      "href": "https://forexworldwide.com",
+      "thumbnail": "transfer",
+      "isAI": false
+    },
+    {
+      "context": "Systems Ltd · Mobile",
+      "title": "Vanilla",
+      "description": "Calendars from Google, Outlook and Apple in one app, with no-code mini-apps.",
+      "href": "#work",
+      "thumbnail": "calendar",
+      "isAI": false
+    }
+  ],
+  "steps": [
+    {
+      "n": "01",
+      "title": "Scope it with the people who use it",
+      "description": "I've run client projects directly since 2018: requirements, estimates, demos and the trade-offs, with no layer in between.",
+      "file": "brief.md",
+      "lines": ["users: residents, admins", "must: payments, bookings", "later: AI search", "demo: every two weeks"]
+    },
+    {
+      "n": "02",
+      "title": "Build the platform end to end",
+      "description": "Next.js or React in front, Node, NestJS or Spring behind it, MongoDB or SQL underneath, deployed on AWS or Azure.",
+      "file": "stack.ts",
+      "lines": ["web: next.js · tailwind", "api: nestjs · rest", "db: mongodb", "cloud: aws serverless"]
+    },
+    {
+      "n": "03",
+      "title": "Add the AI layer that earns its place",
+      "description": "Embeddings, vector search and RAG over the client's own data, with tool calls the user approves before anything is sent.",
+      "file": "agent.trace",
+      "lines": ["embed(query) → qdrant", "top_k 6 → rerank", "gemini.generate(tools)", "send_message: awaiting approval"]
+    }
+  ],
+  "jobs": [
+    { "dates": "2023 — now", "role": "Senior Software Engineer", "company": "Reach Group", "location": "Abu Dhabi", "summary": "Leads enterprise platform work and the AI features: LLMs, semantic search, RAG." },
+    { "dates": "2022 — 2023", "role": "Consultant Developer", "company": "Systems Ltd", "location": "Lahore", "summary": "National-scale government systems, including TAMM, and React Native apps." },
+    { "dates": "2020 — 2022", "role": "Full Stack Developer", "company": "Renesis Tech", "location": "Lahore", "summary": "Job marketplaces, a paid video platform, serverless AWS fintech." },
+    { "dates": "2018 — 2020", "role": "Senior Web Developer", "company": "GeniTeam", "location": "Lahore", "summary": "Led client projects end to end; accessible Unity 3D games for children." },
+    { "dates": "2017 — 2018", "role": "Software Engineer", "company": "EagleIA", "location": "Lahore", "summary": "An events platform and a taxi-bidding marketplace, idea to launch." }
+  ],
+  "skills": [
+    { "group": "AI & ML", "ai": true, "items": "RAG · Gemini · OpenAI · embeddings · Qdrant · Pinecone · vector search · prompt engineering · LangChain" },
+    { "group": "Frontend", "ai": false, "items": "React · Next.js · React Native · Angular · TypeScript · Tailwind CSS · HTML/CSS · EJS" },
+    { "group": "Backend", "ai": false, "items": "Node.js · Express · NestJS · Sails.js · REST APIs · PHP · Java/Spring · .NET" },
+    { "group": "Databases", "ai": false, "items": "MongoDB · SQL · Oracle · Sanity CMS · Strapi" },
+    { "group": "Cloud & DevOps", "ai": false, "items": "AWS · AWS Serverless · Azure · Docker · CI/CD · Git/SVN" },
+    { "group": "Ways of working", "ai": false, "items": "Unity 3D · client communication · team leadership · Agile" }
+  ],
+  "projectCategories": [
+    { "id": "all", "label": "All" },
+    { "id": "gov", "label": "Government & enterprise" },
+    { "id": "market", "label": "Marketplaces & media" },
+    { "id": "book", "label": "Bookings & e-commerce" },
+    { "id": "learn", "label": "Ed-tech & games" }
+  ],
+  "projects": [
+    { "name": "Taqatwar Pakistan", "org": "Systems Ltd", "url": "https://portal.taqatwarpakistan.org/", "description": "Government-backed funding and charity platform for Unity Food, supporting nationwide welfare programs.", "tools": "Angular · .NET", "category": "gov" },
+    { "name": "Delios CRM", "org": "Contract", "url": "https://admin.xeonda.com/", "description": "Customer relationship management on a serverless AWS architecture.", "tools": "AWS Serverless · React", "category": "gov" },
+    { "name": "Sybo", "org": "GeniTeam", "url": "http://sybo.io/", "description": "Survey platform running market research on behalf of companies.", "tools": "React · Node.js · MongoDB", "category": "gov" },
+    { "name": "Texlenet", "org": "Renesis Tech", "url": "https://www.texlenet.com/", "description": "Jobs and resources marketplace connecting the textile industry.", "tools": "NestJS · React · MongoDB", "category": "market" },
+    { "name": "Stardeous", "org": "Renesis Tech", "url": "", "description": "Video platform in the spirit of YouTube, with paid content for creators.", "tools": "React · Node.js · MongoDB", "category": "market" },
+    { "name": "PresentMate", "org": "EagleIA", "url": "https://presentmate.com/", "description": "Connects professionals to industry events and expert-led training, as attendees or speakers.", "tools": "Angular · Java Spring · MongoDB", "category": "market" },
+    { "name": "GobidTaxi", "org": "EagleIA", "url": "", "description": "Ride marketplace where drivers bid on trips, so riders get the best price.", "tools": "Angular · Java Spring · MongoDB", "category": "market" },
+    { "name": "KleanKars", "org": "GeniTeam", "url": "https://kleankars.com/", "description": "On-demand car wash booking with payments and scheduling.", "tools": "React · Sails.js · SQL · AWS", "category": "book" },
+    { "name": "Kate Somerville", "org": "GeniTeam", "url": "https://www.katesomerville.com", "description": "E-commerce modules for a major US skincare brand.", "tools": "Node.js · React · MongoDB", "category": "book" },
+    { "name": "The NOW Massage", "org": "GeniTeam", "url": "https://thenowmassage.com/", "description": "Booking modules for a multi-branch massage boutique chain.", "tools": "Node.js · EJS · SQL", "category": "book" },
+    { "name": "Xcademy", "org": "GeniTeam", "url": "https://www.xcademy.com/", "description": "Ed-tech platform teaching creators to grow on YouTube. Led it from the start.", "tools": "Sanity · React · MongoDB", "category": "learn" },
+    { "name": "N2Y Accessible Games", "org": "GeniTeam", "url": "https://www.n2y.com/l3-skills/", "description": "100 web games for children, including visually impaired kids and kids with disabilities.", "tools": "Unity 3D", "category": "learn" }
+  ],
+  "dockQuestions": ["Has he shipped RAG in production?", "What did he build for TAMM?", "Is he open to new roles?", "Ask Arslan to email me back"]
+}

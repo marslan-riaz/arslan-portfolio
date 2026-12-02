@@ -1,29 +1,37 @@
-import Navbar from "@/components/Navbar";
+import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
-import About from "@/components/About";
-import AIFocus from "@/components/AIFocus";
-import Skills from "@/components/Skills";
+import Statement from "@/components/Statement";
+import Work from "@/components/Work";
+import AllProjects from "@/components/AllProjects";
+import Process from "@/components/Process";
 import Experience from "@/components/Experience";
-import Projects from "@/components/Projects";
-import Contact from "@/components/Contact";
+import Toolkit from "@/components/Toolkit";
 import Footer from "@/components/Footer";
-import ChatWidget from "@/components/chat/ChatWidget";
+import AgentDock from "@/components/agent/AgentDock";
+import AgentPanel from "@/components/agent/AgentPanel";
+
+// Re-render the static page daily so the years-of-experience count (lib/experience.ts) stays current.
+export const revalidate = 86400;
 
 export default function Home() {
   return (
     <>
-      <Navbar />
-      <main>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <Nav />
+      <main id="main">
         <Hero />
-        <About />
-        <AIFocus />
-        <Skills />
+        <Statement />
+        <Work />
+        <AllProjects />
+        <Process />
         <Experience />
-        <Projects />
-        <Contact />
+        <Toolkit />
       </main>
       <Footer />
-      <ChatWidget />
+      <AgentDock />
+      <AgentPanel />
     </>
   );
 }

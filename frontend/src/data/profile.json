@@ -1,12 +1,12 @@
 {
   "headline": "Full Stack Engineer who ships AI into production",
   "summary": [
-    "I'm a Senior Software Engineer at Reach Group in Abu Dhabi with 8+ years of experience building web platforms end to end — frontend, backend, infrastructure and everything between. My core stack is the MERN ecosystem (MongoDB, Express, React, Node.js) extended with Next.js, NestJS, React Native and AWS serverless.",
+    "I'm a Senior Software Engineer at Reach Group in Abu Dhabi who has been building web platforms end to end since September 2017 — frontend, backend, infrastructure and everything between. My core stack is the MERN ecosystem (MongoDB, Express, React, Node.js) extended with Next.js, NestJS, React Native and AWS serverless.",
     "I've shipped software at every scale: TAMM, the Abu Dhabi Government's unified services platform used by millions of residents; fintech remittance platforms; CRMs; marketplaces; and mobile apps. Earlier in my career I also built Unity 3D games, including accessible games for visually impaired children.",
     "Over the last two years I've focused heavily on applied AI: large language models, embeddings, vector databases and Retrieval-Augmented Generation (RAG) and tool-using agents. The AI agent on this site is one I built myself: it answers questions about my career from my own knowledge base, and helps visitors get in touch with me by drafting their message for them. I believe the most valuable engineers today are the ones who can take AI from a demo to a reliable production system, and that's exactly what I do."
   ],
   "stats": [
-    { "value": "8+", "label": "Years of engineering" },
+    { "value": "{years}", "label": "Years of engineering" },
     { "value": "20+", "label": "Production projects" },
     { "value": "5", "label": "Countries' clients served" },
     { "value": "1M+", "label": "Users on platforms I've built" }

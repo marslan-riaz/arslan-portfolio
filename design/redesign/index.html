@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Arslan Riaz — Full-stack &amp; AI engineer</title>
+<meta name="description" content="Senior Software Engineer in Abu Dhabi. I build web platforms and AI agents: RAG pipelines, tool-using agents and full-stack platforms used by 1M+ people.">
+<meta name="theme-color" content="#1c1c1c">
+<meta property="og:title" content="Muhammad Arslan Riaz — Full-stack & AI engineer">
+<meta property="og:description" content="I build web platforms and AI agents. 8 years in production, from TAMM to RAG assistants.">
+<meta property="og:image" content="icon.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wdth,wght@75..125,200..900&family=Mona+Sans:wdth,wght@75..125,400..600&family=Instrument+Serif:ital@1&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1c1c1c;--surface:#262626;--ink:#f1f1ef;--muted:#9a9b96;--accent:#8fa68e;--line:#333532;--paper:#f1f1ef;--sand:#c8c5ba}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Mona Sans',system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration:none}a:hover{color:#fff}
+button{font:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 80px}
+.scr{min-height:100svh;padding:120px 0 72px}
+.hd{font-family:'Hubot Sans','Mona Sans',system-ui,sans-serif}
+.it{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--accent)}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+.muted{color:var(--muted)}
+.skip{position:absolute;left:-9999px;top:8px;z-index:99;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--bg)}.skip:focus{left:16px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border:0;border-radius:999px;font-weight:500;font-size:15px;cursor:pointer;transition:transform .18s ease,background .18s ease}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:scale(.97)}
+.btn-accent{background:var(--accent);color:var(--bg)}.btn-accent:hover{color:var(--bg)}
+.btn-dark{background:var(--surface);color:var(--ink)}
+.btn-light{background:var(--ink);color:var(--bg)}.btn-light:hover{color:var(--bg)}
+.lift{transition:transform .25s ease,border-color .25s ease}.lift:hover{transform:translateY(-2px);border-color:#3a3d39!important}
+.ul{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s}.ul:hover{background-size:100% 1px}
+.chip{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:#e4e3dd;color:var(--bg);font-size:13px;cursor:pointer;transition:background .18s,transform .18s}.chip:hover{background:#dcdbd4}.chip:active{transform:scale(.97)}
+.h2{margin:0;font-size:clamp(36px,4.4vw,60px);font-weight:600;font-stretch:106%;line-height:1.04;letter-spacing:-.03em}
+.card{border-radius:20px;background:var(--surface);border:1px solid var(--surface)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(28,28,28,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.mark{display:grid;grid-template-columns:repeat(2,7px);gap:4px}.mark i{width:7px;height:7px;border-radius:50%;background:var(--ink)}.mark i:first-child{background:var(--accent)}
+.navlinks{display:flex;gap:6px;padding:5px;border-radius:999px;background:var(--surface)}
+.navlinks a{padding:8px 16px;border-radius:999px;color:var(--muted);font-size:14px}.navlinks a:hover{color:var(--ink)}
+
+/* hero */
+.hero{height:calc(100svh - 72px);min-height:720px;max-height:900px;position:relative;overflow:hidden;background:radial-gradient(60% 55% at 50% 0%,#2b302a 0%,var(--bg) 70%)}
+.hero .wrap{height:100%;display:flex;flex-direction:column;align-items:center;padding-top:48px}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:32px;padding:4px 14px;border-radius:999px;background:var(--surface);font-size:12px;color:var(--muted);text-align:center}
+.pill i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.hero h1{margin:16px 0 0;max-width:17ch;text-align:center;font-size:clamp(40px,5.4vw,76px);font-weight:600;font-stretch:108%;line-height:1;letter-spacing:-.035em}
+.hero h1 .it{font-size:1.08em}
+.lead{margin:16px 0 0;max-width:52ch;text-align:center;font-size:19px;color:var(--muted)}
+.frame{flex:1;min-height:240px;width:100%;margin-top:32px;border-radius:20px 20px 0 0;background:linear-gradient(180deg,#2f352e 0%,#232622 100%);display:flex;justify-content:center;padding-top:32px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.win{width:min(880px,calc(100% - 32px));border-radius:14px 14px 0 0;background:var(--paper);color:var(--bg);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.win-bar{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 16px;border-bottom:1px solid #dddcd6;font-size:13px}
+.win-side{width:220px;padding:16px;border-right:1px solid #dddcd6;font-size:13px;color:#5f605b;display:flex;flex-direction:column;gap:4px}
+.win-side div{padding:8px 10px;border-radius:8px}.win-side .on{background:#e4e3dd;color:var(--bg)}
+.win-main{flex:1;min-width:0;padding:20px 24px;display:flex;flex-direction:column;gap:12px;font-size:15px}
+.q{align-self:flex-end;padding:10px 14px;border-radius:14px 14px 4px 14px;background:var(--bg);color:var(--ink)}
+.fx{transition:opacity .45s ease,transform .45s ease}
+.tag-dark{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;background:var(--bg);color:var(--ink);font-size:13px}
+.tag-line{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;border:1px solid #cfcec7;font-size:13px}
+.iconbtn{width:28px;height:28px;border:0;border-radius:8px;background:#e4e3dd;color:var(--bg);display:grid;place-items:center;cursor:pointer}
+
+@keyframes enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.en{animation:enter .8s cubic-bezier(.2,.7,.2,1) both}.en2{animation-delay:.08s}.en3{animation-delay:.16s}.en4{animation-delay:.24s}.en5{animation-delay:.36s}
+
+/* statement */
+.statement .wrap{width:100%;display:flex;flex-direction:column;justify-content:space-between;gap:64px;min-height:calc(100svh - 192px)}
+.statement h2{margin:0;font-size:clamp(48px,9vw,132px);font-weight:600;font-stretch:112%;line-height:.98;letter-spacing:-.04em}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:end}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
+.stat b{display:block;font-size:52px;font-weight:600;font-stretch:108%;letter-spacing:-.04em;line-height:1}
+.stat span{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
+
+/* work */
+@keyframes pulse{0%{left:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:100%;opacity:0}}
+.lane{position:relative;height:1px;background:#3a3d39}.lane::after{content:"";position:absolute;top:-2px;width:5px;height:5px;border-radius:50%;background:var(--accent);animation:pulse 3s linear infinite}.lane.b::after{animation-delay:1s}.lane.c::after{animation-delay:2s}
+.node{padding:8px 12px;border-radius:8px;background:#2d302c}
+.diagram{flex:1;width:100%;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:28px;border-radius:14px;background:#1f211f;font-size:12px;color:#c9cbc4}
+.workcard{display:flex;flex-direction:column;gap:24px;padding:28px;min-height:520px}
+.rows{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px;border-radius:14px;background:var(--paper);color:var(--bg);font-size:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;background:#fff}
+.row span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge{flex:none;padding:3px 10px;border-radius:999px;font-size:11px;color:var(--bg)}
+.card h3{margin:0;font-size:24px;font-weight:600;letter-spacing:-.02em}
+
+@keyframes sortin{0%,15%{background:#fff}30%,70%{background:#e3ece2}85%,100%{background:#fff}}.sorting{animation:sortin 3.2s ease-in-out infinite}@keyframes lockbar{from{transform:scaleX(1)}to{transform:scaleX(0)}}.lock{transform-origin:left;animation:lockbar 3.5s linear infinite}@keyframes syncp{0%,100%{opacity:.35}50%{opacity:1}}.sync{animation:syncp 2.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.sorting,.lock,.sync{animation:none}}
+.ai.lift:hover{border-color:#8fa68e!important}
+.filter{min-height:40px;padding:0 16px;border:1px solid #3a3d39;border-radius:999px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer;transition:background .18s,color .18s,transform .18s}.filter:hover{border-color:var(--ink)}.filter[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.proj{display:flex;flex-direction:column;gap:12px;min-height:220px;padding:24px;border-radius:18px}
+@keyframes halo{0%,100%{box-shadow:0 0 0 1px rgba(143,166,142,.7),0 0 0 6px rgba(143,166,142,.16),0 20px 50px rgba(0,0,0,.55)}50%{box-shadow:0 0 0 1px rgba(143,166,142,.9),0 0 0 12px rgba(143,166,142,.22),0 20px 50px rgba(0,0,0,.55)}}.dock2{animation:halo 3s ease-in-out infinite;transition:transform .2s ease}.dock2:hover{transform:translate(-50%,-3px)!important}.dock2:active{transform:translate(-50%,0) scale(.99)!important}@keyframes qin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.qin{animation:qin .45s ease both}
+@media (prefers-reduced-motion:reduce){.dock2,.qin{animation:none}}
+@media (max-width:640px){.dock2{width:calc(100% - 24px)!important;bottom:12px!important;height:64px!important}.dock2 .dlabel{display:none}}
+/* chapters */
+.chap-sec{height:200svh;position:relative}
+.sticky{position:sticky;top:0;height:100svh;padding:120px 0 72px}
+.chap{height:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px}
+.step{border-top:1px solid var(--line);padding:20px 0}
+.step button{all:unset;cursor:pointer;display:flex;gap:20px;align-items:baseline;width:100%;min-height:44px;color:#6f706b;transition:color .3s}
+.step.on button{color:var(--ink)}
+.step button span:last-child{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.step p{margin:8px 0 0 48px;max-width:460px;color:var(--muted);display:none}.step.on p{display:block}
+.trace{padding:28px;border-radius:14px;background:#1f211f;font-size:14px;line-height:2.1;color:#c9cbc4}
+.trace .file{margin-bottom:12px;color:var(--accent)}
+.stage{position:relative;border-radius:20px;background:var(--surface);overflow:hidden}
+.stage .fx{position:absolute;inset:40px;display:flex;flex-direction:column;justify-content:center;opacity:0}
+.stage .fx.on{opacity:1}
+.m-only{display:none}
+
+/* lists */
+.exp{display:grid;grid-template-columns:200px minmax(0,1.1fr) minmax(0,1fr);gap:32px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.more{padding:18px 0;border-bottom:1px solid var(--line)}
+
+/* close + footer */
+.closing .wrap{width:100%;display:flex;flex-direction:column;justify-content:space-between;gap:64px;min-height:calc(100svh - 240px)}
+.closeword{font-size:clamp(96px,15vw,220px);font-weight:700;font-stretch:118%;line-height:.88;letter-spacing:-.05em}
+.foot-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding-bottom:40px;border-bottom:1px solid var(--line);font-size:15px}
+.foot-cols div{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.foot-cols .mono{font-size:12px;color:var(--muted)}
+
+/* agent dock + panel */
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(143,166,142,.55)}100%{box-shadow:0 0 0 10px rgba(143,166,142,0)}}
+.dock{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:40;width:460px;height:56px;display:flex;align-items:center;gap:12px;padding:0 8px 0 18px;border:1px solid #3a3d39;border-radius:999px;background:rgba(38,38,38,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);font-size:15px;cursor:pointer;box-shadow:0 16px 40px rgba(0,0,0,.4);transition:transform .2s ease,background .2s}
+.dock:hover{transform:translate(-50%,-2px);background:#2e312d}
+.dock .ring{flex:none;width:9px;height:9px;border-radius:50%;background:var(--accent);animation:ring 2.4s ease-out infinite}
+.dock .ph{flex:1;text-align:left;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock .ask{flex:none;display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;background:var(--accent);color:var(--bg);font-size:14px;font-weight:500}
+@keyframes up{from{opacity:0;transform:translate(-50%,16px) scale(.98)}to{opacity:1;transform:translate(-50%,0)}}
+.panel{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:41;width:520px;height:min(640px,calc(100svh - 120px));display:none;flex-direction:column;border-radius:22px;background:var(--paper);color:var(--bg);overflow:hidden;box-shadow:0 0 0 1px #3a3d39,0 40px 100px rgba(0,0,0,.55)}
+body.agent-open .panel{display:flex;animation:up .35s cubic-bezier(.2,.7,.2,1) both}
+body.agent-open .dock,body.agent-open .dock2{display:none}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px 16px 22px;background:var(--surface);color:var(--ink)}
+.close{width:40px;height:40px;border:0;border-radius:12px;background:#333532;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.log{flex:1;min-height:0;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.5}
+.msg-bot{align-self:flex-start;max-width:85%;padding:12px 16px;border-radius:16px 16px 16px 4px;background:#fff;white-space:pre-line}
+.msg-user{align-self:flex-end;max-width:80%;padding:12px 16px;border-radius:16px 16px 4px 16px;background:var(--bg);color:var(--ink)}
+.msg-tool{font-size:12px;color:#5f605b}
+.draft{align-self:flex-start;width:85%;border:1px solid #cfcec7;border-radius:16px;background:#fff;overflow:hidden}
+.draft .dh{padding:10px 16px;border-bottom:1px solid #e4e3dd;font-size:11px;color:#5f605b}
+.draft .db{padding:12px 16px;white-space:pre-line}
+.draft .da{display:flex;gap:8px;padding:0 16px 14px}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.typing{align-self:flex-start;display:flex;gap:5px;padding:14px 16px;border-radius:16px;background:#fff}.typing i{width:6px;height:6px;border-radius:50%;background:#5f605b;animation:blink 1.2s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 12px}
+.compose{display:flex;gap:10px;padding:14px 20px 18px;border-top:1px solid #dddcd6}
+.compose input{flex:1;min-width:0;height:48px;padding:0 16px;border-radius:14px;border:1px solid #cfcec7;background:#fff;color:var(--bg);font:inherit;font-size:15px}
+.send{width:48px;height:48px;border:0;border-radius:14px;background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.sr{position:absolute;left:-9999px}
+
+@media (max-width:1023px){.wrap{padding:0 48px}.g3,.foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+.wrap{padding:0 20px}.scr{min-height:0;padding:96px 0 48px}
+.hero{height:auto;min-height:calc(100svh - 72px);max-height:none}
+.navlinks,.d-only{display:none!important}.m-only{display:block}
+.g3,.g2,.stats,.chap,.foot-cols{grid-template-columns:1fr}
+.span2{grid-column:auto!important}
+.chap-sec{height:auto}.sticky{position:static;height:auto}.step p{display:block}
+.exp{grid-template-columns:1fr;gap:6px}
+.closeword{font-size:84px}
+.statement .wrap,.closing .wrap{min-height:0}
+.dock{width:calc(100% - 24px);bottom:12px}
+.panel{width:100%;bottom:0;height:86svh;border-radius:22px 22px 0 0}
+.closing{padding-bottom:120px}
+}
+@media (prefers-reduced-motion:reduce){.en,.lane::after,.typing i,.dock .ring,body.agent-open .panel{animation:none}.fx,.btn,.lift{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="lt" x="-5%" y="-20%" width="110%" height="140%" color-interpolation-filters="sRGB"><feTurbulence id="lt-turb" type="fractalNoise" baseFrequency="0.006 0.013" numOctaves="1" seed="7" result="n"/><feDisplacementMap id="lt-disp" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="hd" style="display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px;letter-spacing:-.01em"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Arslan Riaz</a>
+    <nav class="navlinks" aria-label="Primary">
+      <a href="#work">Work</a><a href="#process">Process</a><a href="#experience">Experience</a><a href="#projects">All projects</a>
+    </nav>
+    <a class="btn btn-light" href="#contact" style="font-size:14px;padding:0 20px">Get in touch</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section id="top" class="hero">
+  <div class="wrap">
+    <div class="pill mono en"><i></i>Senior Software Engineer at Reach Group · Abu Dhabi</div>
+    <h1 class="hd en en2">I build web platforms and <span class="it">AI agents</span></h1>
+    <p class="lead en en3">Full-stack engineer with 8 years in production, from TAMM, Abu Dhabi's government services platform, to RAG assistants. 1M+ users on what I've built.</p>
+    <div class="en en4" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px">
+      <a class="btn btn-accent" href="#work">See selected work</a>
+      <button type="button" class="btn btn-dark" data-open-agent><span style="width:7px;height:7px;border-radius:50%;background:var(--accent)"></span>Ask my AI agent</button>
+    </div>
+    <div class="frame en en5">
+      <div class="win">
+        <div class="win-bar">
+          <div style="display:flex;align-items:center;gap:8px;font-weight:500"><span style="width:8px;height:8px;border-radius:50%;background:#5c7a5b"></span>ask-arslan</div>
+          <div style="display:flex;align-items:center;gap:12px"><span class="d-only mono" style="font-size:11px;color:#5f605b">gemini · rag over career data</span>
+            <button type="button" class="iconbtn" id="demo-toggle" aria-label="Pause the demo"></button></div>
+        </div>
+        <div style="display:flex;flex:1">
+          <div class="win-side d-only"><div class="mono" style="font-size:11px;margin-bottom:6px;padding:0">ASK ABOUT</div><div class="on">RAG in production</div><div>The TAMM work</div><div>Stack and tooling</div><div>Availability</div></div>
+          <div class="win-main">
+            <div class="q">Has Arslan shipped RAG in production?</div>
+            <div class="fx mono" data-demo="1" style="font-size:12px;color:#5f605b">↳ search_career · 6 sources · reranked</div>
+            <div class="fx" data-demo="2" style="max-width:92%;line-height:1.5">Yes. At Reach Group he leads AI features: LLM integrations, semantic search and RAG assistants. This agent is one of them, built on Gemini with Cohere reranking.</div>
+            <div class="fx" data-demo="3" style="display:flex;flex-wrap:wrap;gap:8px"><span class="tag-dark">Send Arslan a message</span><span class="tag-line">Ask another</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<section class="scr statement" style="display:flex">
+  <div class="wrap">
+    <h2 class="hd" id="liquid">From government portals to <span class="it">AI agents.</span></h2>
+    <div class="g2">
+      <p style="margin:0;max-width:560px;font-size:19px" class="muted">I've shipped on MERN, Next.js, NestJS, React Native and AWS serverless for eight years: TAMM, fintech, CRMs, marketplaces. Before that, Unity games for children with visual impairments. For the last two years, applied AI: embeddings, vector databases, RAG and agents that use tools.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" class="scr" style="min-height:0">
+  <div class="wrap">
+    <h2 class="h2 hd" style="max-width:900px">Selected work. <span class="muted">Platforms in production, and the agents I build now.</span></h2>
+    <div class="g3" style="margin-top:56px">
+      <button type="button" class="card lift span2 ai" data-open-agent style="background: radial-gradient(80% 60% at 0% 0%, #313a30 0%, #262626 60%); border: 1px solid #56654f;grid-column:span 2;display:flex;flex-direction:column;gap:28px;padding:32px;min-height:520px;color:var(--ink);text-align:left;cursor:pointer">
+        <div class="mono muted" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;width:100%;font-size:12px"><span style="display: inline-flex; align-items: center; gap: 12px"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #8fa68e; color: #1c1c1c; font-family: 'Geist Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.02em"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"></path></svg>AI project</span>Personal · live · try it</span><span>Express · Gemini · Cohere · Next.js</span></div>
+        <div class="diagram mono">
+          <div style="display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;gap:14px">
+            <span class="node">question</span><div class="lane"></div><span class="node">retrieve + rerank</span><div class="lane b"></div><span class="node" style="padding:10px 14px;background:var(--accent);color:var(--bg)">gemini</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+            <div style="display:flex;flex-direction:column;gap:8px"><div class="lane"></div><span class="node">answer</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><div class="lane b"></div><span class="node">cite sources</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><div class="lane c"></div><span class="node">send_message ✓</span></div>
+          </div>
+        </div>
+        <div><h3 class="hd" style="font-size:30px;letter-spacing:-.025em">Portfolio AI agent</h3>
+          <p class="muted" style="margin:8px 0 0;max-width:560px">Answers questions from my career data with RAG, and drafts a message to me that the visitor approves before it sends.</p></div>
+      </button>
+      <a class="card lift" href="https://tamm.abudhabi" style="display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:32px;min-height:520px;background:var(--sand);border-color:var(--sand);color:var(--bg)">
+        <div class="mono" style="font-size:12px;color:#454442">Systems Ltd · Government</div>
+        <div class="hd" style="font-size:clamp(64px,7vw,104px);font-weight:800;font-stretch:125%;letter-spacing:-.05em;line-height:.9">TAMM</div>
+        <div><h3 class="hd">Abu Dhabi Government services</h3><p style="margin:8px 0 0;color:#454442">One platform for government services, used by millions of residents. Node.js on TAMM OS.</p></div>
+      </a>
+    </div>
+    <div class="g3" id="featured" style="margin-top:16px">
+<!-- EMAIL TRIAGE -->
+<a class="lift ai" href="https://www.muhammadarslanriaz.com/email-triage" style="display: flex; flex-direction: column; gap: 24px; padding: 28px; border-radius: 20px; background: radial-gradient(80% 60% at 0% 0%, #313a30 0%, #262626 60%); border: 1px solid #56654f; min-height: 520px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; font-family: 'Geist Mono', monospace; font-size: 12px; color: #9a9b96"><span style="display: inline-flex; align-items: center; gap: 12px"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #8fa68e; color: #1c1c1c; font-family: 'Geist Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.02em"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"></path></svg>AI project</span>Personal · live demo</span><span aria-hidden="true">↗</span></div>
+<div style="flex: 1; min-height: 300px; display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 14px; background: #f1f1ef; color: #1c1c1c; font-size: 13px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 600">Inbox</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #1c1c1c; color: #f1f1ef; font-family: 'Geist Mono', monospace; font-size: 10px"><span class="sync" style="width: 6px; height: 6px; border-radius: 50%; background: #8fa68e"></span>triage on</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div class="sorting" style="display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; background: #ffffff"><span style="flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #cfe0cd; font-size: 10px; font-weight: 600">LK</span><span style="flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis"><b style="font-weight: 600">Legal</b> <span style="color: #5f605b">Contract draft, v3</span></span><span style="flex: none; padding: 2px 8px; border-radius: 999px; background: #cfe0cd; font-family: 'Geist Mono', monospace; font-size: 10px">keep</span></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; background: #ffffff"><span style="flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #e4e3dd; font-size: 10px; font-weight: 600">NW</span><span style="flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis"><b style="font-weight: 600">Newsletter</b> <span style="color: #5f605b">Weekly digest</span></span><span style="flex: none; padding: 2px 8px; border-radius: 999px; background: #e4e3dd; font-family: 'Geist Mono', monospace; font-size: 10px">archive</span></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; background: #ffffff"><span style="flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #f0d9b5; font-size: 10px; font-weight: 600">??</span><span style="flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis"><b style="font-weight: 600">New sender</b> <span style="color: #5f605b">Invoice attached</span></span><span style="flex: none; padding: 2px 8px; border-radius: 999px; background: #f0d9b5; font-family: 'Geist Mono', monospace; font-size: 10px">review</span></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; background: #ffffff; border: 1px dashed #cfcec7"><span style="flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #1c1c1c; color: #8fa68e"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg></span><span style="flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis"><b style="font-weight: 600">Trusted</b> <span style="color: #5f605b">Team update</span></span><span style="flex: none; font-family: 'Geist Mono', monospace; font-size: 10px; color: #5f605b">no model call</span></div>
+</div>
+<div style="margin-top: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; font-family: 'Geist Mono', monospace; font-size: 10px">
+<div style="padding: 8px; border-radius: 10px; background: #e4e3dd"><div>keep</div><div style="margin-top: 6px; height: 4px; border-radius: 2px; background: #8fa68e; width: 40%"></div></div>
+<div style="padding: 8px; border-radius: 10px; background: #e4e3dd"><div>archive</div><div style="margin-top: 6px; height: 4px; border-radius: 2px; background: #1c1c1c; width: 85%"></div></div>
+<div style="padding: 8px; border-radius: 10px; background: #e4e3dd"><div>review</div><div style="margin-top: 6px; height: 4px; border-radius: 2px; background: #d9a85f; width: 20%"></div></div>
+</div>
+</div>
+<div><h3 class="hd" style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em">Email Triage</h3>
+<p style="margin: 6px 0 0; color: #9a9b96; font-size: 15px">Sorts mail into keep, archive or review. Trusted senders skip the model.</p>
+<div style="margin-top: 14px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #9a9b96">Node.js · Express · Next.js</div></div>
+</a>
+
+<!-- FOREX WORLDWIDE -->
+<a class="lift" href="https://forexworldwide.com" style="display: flex; flex-direction: column; gap: 24px; padding: 28px; border-radius: 20px; background: #262626; border: 1px solid #262626; min-height: 520px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; font-family: 'Geist Mono', monospace; font-size: 12px; color: #9a9b96"><span>Contract · Fintech</span><span aria-hidden="true">↗</span></div>
+<div style="flex: 1; min-height: 300px; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 18px; border-radius: 14px; background: radial-gradient(80% 70% at 50% 0%, #34332f 0%, #1f1f1e 75%); overflow: hidden">
+<div style="border-radius: 12px; background: #f1f1ef; color: #1c1c1c; padding: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 10px; background: #ffffff"><div><div style="font-size: 10px; color: #5f605b">You send</div><div class="hd" style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em">1,000.00</div></div><span style="padding: 4px 10px; border-radius: 999px; background: #1c1c1c; color: #f1f1ef; font-family: 'Geist Mono', monospace; font-size: 11px">AED</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 10px; background: #ffffff"><div><div style="font-size: 10px; color: #5f605b">They receive</div><div class="hd" style="font-size: 20px; font-weight: 600; letter-spacing: -0.02em">at live rate</div></div><span style="padding: 4px 10px; border-radius: 999px; background: #8fa68e; color: #1c1c1c; font-family: 'Geist Mono', monospace; font-size: 11px">PKR</span></div>
+<div style="display: flex; align-items: center; gap: 8px; font-family: 'Geist Mono', monospace; font-size: 10px; color: #5f605b"><span>rate locked</span><span style="flex: 1; height: 3px; border-radius: 2px; background: #e4e3dd; overflow: hidden"><span class="lock" style="display: block; height: 100%; background: #1c1c1c"></span></span></div>
+</div>
+<div style="display: grid; grid-template-columns: auto 1fr auto 1fr auto; align-items: center; gap: 8px; font-family: 'Geist Mono', monospace; font-size: 10px; color: #c9cbc4">
+<span style="padding: 6px 8px; border-radius: 8px; background: #2d302c">λ quote</span><div class="lane"></div><span style="padding: 6px 8px; border-radius: 8px; background: #2d302c">λ verify</span><div class="lane b"></div><span style="padding: 6px 8px; border-radius: 8px; background: #8fa68e; color: #1c1c1c">λ send ✓</span>
+</div>
+</div>
+<div><h3 class="hd" style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em">Forex Worldwide</h3>
+<p style="margin: 6px 0 0; color: #9a9b96; font-size: 15px">International remittance on a serverless AWS backend.</p>
+<div style="margin-top: 14px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #9a9b96">AWS Serverless · React</div></div>
+</a>
+
+<!-- VANILLA -->
+<a class="lift" href="#work" style="display: flex; flex-direction: column; gap: 24px; padding: 28px; border-radius: 20px; background: #262626; border: 1px solid #262626; min-height: 520px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; font-family: 'Geist Mono', monospace; font-size: 12px; color: #9a9b96"><span>Systems Ltd · Mobile</span><span aria-hidden="true">↗</span></div>
+<div style="flex: 1; min-height: 300px; display: flex; align-items: flex-end; justify-content: center; gap: 14px; padding: 18px 18px 0; border-radius: 14px; background: #c8c5ba; color: #1c1c1c; overflow: hidden">
+<div style="align-self: center; display: flex; flex-direction: column; gap: 8px; font-family: 'Geist Mono', monospace; font-size: 10px">
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 999px; background: #f1f1ef"><span class="sync" style="width: 7px; height: 7px; border-radius: 50%; background: #4285f4"></span>Google</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 999px; background: #f1f1ef"><span class="sync" style="width: 7px; height: 7px; border-radius: 50%; background: #0078d4; animation-delay: .8s"></span>Outlook</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 999px; background: #f1f1ef"><span class="sync" style="width: 7px; height: 7px; border-radius: 50%; background: #1c1c1c; animation-delay: 1.6s"></span>Apple</span>
+</div>
+<div style="width: 170px; flex: none; padding: 10px 10px 0; border-radius: 24px 24px 0 0; background: #1c1c1c">
+<div style="height: 270px; border-radius: 16px 16px 0 0; background: #f1f1ef; padding: 12px 10px; display: flex; flex-direction: column; gap: 6px; font-size: 10px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span class="hd" style="font-size: 14px; font-weight: 600">Today</span><span style="font-family: 'Geist Mono', monospace; font-size: 9px; color: #5f605b">3 calendars</span></div>
+<div style="padding: 7px 8px; border-radius: 8px; background: #ffffff; border-left: 3px solid #4285f4"><div style="font-weight: 600">Standup</div><div style="color: #5f605b">09:30 · Google</div></div>
+<div style="padding: 7px 8px; border-radius: 8px; background: #ffffff; border-left: 3px solid #0078d4"><div style="font-weight: 600">Client call</div><div style="color: #5f605b">13:00 · Outlook</div></div>
+<div style="padding: 7px 8px; border-radius: 8px; background: #ffffff; border-left: 3px solid #1c1c1c"><div style="font-weight: 600">Dentist</div><div style="color: #5f605b">17:45 · Apple</div></div>
+<div style="margin-top: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px">
+<div style="aspect-ratio: 1; border-radius: 8px; background: #cfe0cd; display: grid; place-items: center; font-size: 8px">Poll</div>
+<div style="aspect-ratio: 1; border-radius: 8px; background: #e4e3dd; display: grid; place-items: center; font-size: 8px">Notes</div>
+<div style="aspect-ratio: 1; border-radius: 8px; background: #f0d9b5; display: grid; place-items: center; font-size: 8px">Tasks</div>
+</div>
+</div>
+</div>
+</div>
+<div><h3 class="hd" style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em">Vanilla</h3>
+<p style="margin: 6px 0 0; color: #9a9b96; font-size: 15px">Calendars from Google, Outlook and Apple in one app, with no-code mini-apps.</p>
+<div style="margin-top: 14px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #9a9b96">React Native · NestJS · Azure</div></div>
+</a>
+
+</div>
+  </div>
+</section>
+
+<!-- ALL PROJECTS -->
+<section id="projects" class="scr" style="min-height:0;padding-top:120px">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px">
+      <h2 class="h2 hd">All projects. <span class="muted"><span id="proj-count"></span> more, from 2017 on.</span></h2>
+      <div role="group" aria-label="Filter projects" id="proj-filters" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    </div>
+    <div class="g3" id="proj-grid" style="margin-top:40px"></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="chap-sec">
+  <div class="sticky">
+    <div class="wrap chap">
+      <div style="display:flex;flex-direction:column">
+        <h2 class="h2 hd">How I take a product to production.</h2>
+        <div id="steps" style="margin-top:48px;display:flex;flex-direction:column"></div>
+      </div>
+      <div class="stage d-only" id="stage"></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="scr">
+  <div class="wrap">
+    <h2 class="h2 hd">Experience. <span class="muted">Five teams since 2017.</span></h2>
+    <div id="jobs" style="margin-top:48px"></div>
+  </div>
+</section>
+
+<!-- TOOLKIT -->
+<section id="toolkit" class="scr">
+  <div class="wrap">
+    <h2 class="h2 hd">Toolkit. <span class="muted">Applied AI on top of a full stack.</span></h2>
+    <div class="g3" id="skills" style="gap:40px 48px;margin-top:56px"></div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact" class="scr closing" style="display:flex;padding-bottom:120px">
+  <div class="wrap">
+    <div>
+      <div class="closeword hd">Let's talk<span style="color:var(--accent)">.</span></div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:40px">
+        <a class="btn btn-accent" href="mailto:arslanriaz152@gmail.com" style="min-height:48px;padding:0 24px;font-size:16px">Email me</a>
+        <button type="button" class="btn btn-dark" data-open-agent style="min-height:48px;padding:0 24px;font-size:16px">Or ask my agent to reach me</button>
+        <span class="muted" style="font-size:15px">Open to senior full-stack and AI roles, consulting and good projects.</span>
+      </div>
+    </div>
+    <div>
+      <div class="foot-cols">
+        <div><span class="mono">PAGE</span><a class="ul" href="#work">Work</a><a class="ul" href="#process">Process</a><a class="ul" href="#experience">Experience</a></div>
+        <div><span class="mono">CONTACT</span><a class="ul" href="mailto:arslanriaz152@gmail.com">arslanriaz152@gmail.com</a><a class="ul" href="tel:+971567379531">+971 56 737 9531</a></div>
+        <div><span class="mono">ELSEWHERE</span><a class="ul" href="https://linkedin.com/in/muhammad-arslan-riaz-859a2315a">LinkedIn</a><a class="ul" href="https://www.muhammadarslanriaz.com/email-triage">Email Triage demo</a></div>
+      </div>
+      <div class="muted" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:24px;font-size:13px"><span>© 2026 Muhammad Arslan Riaz</span><span>Abu Dhabi, UAE · BS Computer Science, UMT Lahore</span></div>
+    </div>
+  </div>
+</footer>
+
+<!-- AGENT DOCK + PANEL -->
+<button type="button" class="dock2" data-open-agent aria-label="Open Arslan's AI agent" style="position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 40; width: 580px; max-width: calc(100% - 24px); height: 68px; display: flex; align-items: center; gap: 14px; padding: 0 10px 0 10px; box-sizing: border-box; border: 0; border-radius: 999px; background: #f1f1ef; color: #1c1c1c; font: inherit; cursor: pointer"><span style="flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #1c1c1c; color: #8fa68e"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; text-align: left; line-height: 1.25"><span class="dlabel" style="display: inline-flex; align-items: center; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 11px; color: #4b5a4a; letter-spacing: 0.02em"><span style="width: 6px; height: 6px; border-radius: 50%; background: #5c7a5b"></span>ARSLAN'S AI AGENT · ONLINE</span><span class="qin" id="dock-q" style="max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 16px; font-weight: 500">Has he shipped RAG in production?</span></span><span style="flex: none; display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 999px; background: #1c1c1c; color: #f1f1ef; font-size: 15px; font-weight: 500">Ask<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></button>
+<div class="panel" role="dialog" aria-label="Arslan's AI Agent" id="panel">
+  <div class="panel-head">
+    <div><div class="hd" style="font-size:17px;font-weight:600;letter-spacing:-.01em">Arslan's AI Agent</div><div class="mono muted" style="font-size:12px">Ask about my work, or reach me</div></div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span class="mono" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--accent)"><span style="width:7px;height:7px;border-radius:50%;background:var(--accent)"></span>online</span>
+      <button type="button" class="close" id="agent-close" aria-label="Close the agent"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="log" id="log" role="log" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form class="compose" id="compose">
+    <label for="ask" class="sr">Message the agent</label>
+    <input id="ask" placeholder="Ask, or say “email Arslan”…" autocomplete="off">
+    <button type="submit" class="send" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></button>
+  </form>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const coarse = matchMedia('(pointer: coarse)').matches;
+
+  /* ---------- data ---------- */
+  const stats = [['8+', 'years in production'], ['20+', 'projects shipped'], ['5', 'countries with clients'], ['1M+', 'users on platforms I built']];
+  const featured = [
+    { ctx: 'Personal · live demo', t: 'Email Triage', d: 'Sorts mail into keep, archive or review. Trusted senders skip the model.', tech: 'Node.js · Express · Next.js', href: 'https://www.muhammadarslanriaz.com/email-triage', rows: [['Contract draft, v3', 'keep', '#cfe0cd'], ['Weekly digest', 'archive', '#e4e3dd'], ['Invoice from new sender', 'review', '#f0d9b5']] },
+    { ctx: 'Contract · Fintech', t: 'Forex Worldwide', d: 'International remittance on a serverless AWS backend.', tech: 'AWS Serverless · React', href: 'https://forexworldwide.com', rows: [['Quote the rate', 'lambda', '#e4e3dd'], ['Verify the sender', 'lambda', '#e4e3dd'], ['Send the transfer', 'done', '#cfe0cd']] },
+    { ctx: 'Systems Ltd · Mobile', t: 'Vanilla', d: 'Calendars from Google, Outlook and Apple in one app, with no-code mini-apps.', tech: 'React Native · NestJS · Azure', href: '#work', rows: [['Google Calendar', 'synced', '#cfe0cd'], ['Outlook', 'synced', '#cfe0cd'], ['Apple Calendar', 'synced', '#cfe0cd']] }
+  ];
+  const steps = [
+    { n: '01', t: 'Scope it with the people who use it', d: "I've run client projects directly since 2018: requirements, estimates, demos and the trade-offs, with no layer in between.", file: 'brief.md', lines: ['users: residents, admins', 'must: payments, bookings', 'later: AI search', 'demo: every two weeks'] },
+    { n: '02', t: 'Build the platform end to end', d: 'Next.js or React in front, Node, NestJS or Spring behind it, MongoDB or SQL underneath, deployed on AWS or Azure.', file: 'stack.ts', lines: ['web: next.js · tailwind', 'api: nestjs · rest', 'db: mongodb', 'cloud: aws serverless'] },
+    { n: '03', t: 'Add the AI layer that earns its place', d: "Embeddings, vector search and RAG over the client's own data, with tool calls the user approves before anything is sent.", file: 'agent.trace', lines: ['embed(query) → qdrant', 'top_k 6 → rerank', 'gemini.generate(tools)', 'send_message: awaiting approval'] }
+  ];
+  const jobs = [
+    ['2023 — now', 'Senior Software Engineer', 'Reach Group', 'Abu Dhabi', 'Leads enterprise platform work and the AI features: LLMs, semantic search, RAG.'],
+    ['2022 — 2023', 'Consultant Developer', 'Systems Ltd', 'Lahore', 'National-scale government systems, including TAMM, and React Native apps.'],
+    ['2020 — 2022', 'Full Stack Developer', 'Renesis Tech', 'Lahore', 'Job marketplaces, a paid video platform, serverless AWS fintech.'],
+    ['2018 — 2020', 'Senior Web Developer', 'GeniTeam', 'Lahore', 'Led client projects end to end; accessible Unity 3D games for children.'],
+    ['2017 — 2018', 'Software Engineer', 'EagleIA', 'Lahore', 'An events platform and a taxi-bidding marketplace, idea to launch.']
+  ];
+  const skills = [
+    ['AI & ML', true, 'RAG · Gemini · OpenAI · embeddings · Qdrant · Pinecone · vector search · prompt engineering · LangChain'],
+    ['Frontend', false, 'React · Next.js · React Native · Angular · TypeScript · Tailwind CSS · HTML/CSS · EJS'],
+    ['Backend', false, 'Node.js · Express · NestJS · Sails.js · REST APIs · PHP · Java/Spring · .NET'],
+    ['Databases', false, 'MongoDB · SQL · Oracle · Sanity CMS · Strapi'],
+    ['Cloud & DevOps', false, 'AWS · AWS Serverless · Azure · Docker · CI/CD · Git/SVN'],
+    ['Ways of working', false, 'Unity 3D · client communication · team leadership · Agile']
+  ];
+  const projects = [{"t": "Taqatwar Pakistan", "c": "Systems Ltd", "url": "https://portal.taqatwarpakistan.org/", "d": "Government-backed funding and charity platform for Unity Food, supporting nationwide welfare programs.", "tools": "Angular · .NET", "cat": "gov"}, {"t": "Delios CRM", "c": "Contract", "url": "https://admin.xeonda.com/", "d": "Customer relationship management on a serverless AWS architecture.", "tools": "AWS Serverless · React", "cat": "gov"}, {"t": "Sybo", "c": "GeniTeam", "url": "http://sybo.io/", "d": "Survey platform running market research on behalf of companies.", "tools": "React · Node.js · MongoDB", "cat": "gov"}, {"t": "Texlenet", "c": "Renesis Tech", "url": "https://www.texlenet.com/", "d": "Jobs and resources marketplace connecting the textile industry.", "tools": "NestJS · React · MongoDB", "cat": "market"}, {"t": "Stardeous", "c": "Renesis Tech", "url": "", "d": "Video platform in the spirit of YouTube, with paid content for creators.", "tools": "React · Node.js · MongoDB", "cat": "market"}, {"t": "PresentMate", "c": "EagleIA", "url": "https://presentmate.com/", "d": "Connects professionals to industry events and expert-led training, as attendees or speakers.", "tools": "Angular · Java Spring · MongoDB", "cat": "market"}, {"t": "GobidTaxi", "c": "EagleIA", "url": "", "d": "Ride marketplace where drivers bid on trips, so riders get the best price.", "tools": "Angular · Java Spring · MongoDB", "cat": "market"}, {"t": "KleanKars", "c": "GeniTeam", "url": "https://kleankars.com/", "d": "On-demand car wash booking with payments and scheduling.", "tools": "React · Sails.js · SQL · AWS", "cat": "book"}, {"t": "Kate Somerville", "c": "GeniTeam", "url": "https://www.katesomerville.com", "d": "E-commerce modules for a major US skincare brand.", "tools": "Node.js · React · MongoDB", "cat": "book"}, {"t": "The NOW Massage", "c": "GeniTeam", "url": "https://thenowmassage.com/", "d": "Booking modules for a multi-branch massage boutique chain.", "tools": "Node.js · EJS · SQL", "cat": "book"}, {"t": "Xcademy", "c": "GeniTeam", "url": "https://www.xcademy.com/", "d": "Ed-tech platform teaching creators to grow on YouTube. Led it from the start.", "tools": "Sanity · React · MongoDB", "cat": "learn"}, {"t": "N2Y Accessible Games", "c": "GeniTeam", "url": "https://www.n2y.com/l3-skills/", "d": "100 web games for children, including visually impaired kids and kids with disabilities.", "tools": "Unity 3D", "cat": "learn"}];
+  const cats = [["all", "All"], ["gov", "Government & enterprise"], ["market", "Marketplaces & media"], ["book", "Bookings & e-commerce"], ["learn", "Ed-tech & games"]];
+
+  /* ---------- render lists ---------- */
+  $('#stats').innerHTML = stats.map(([n, l]) => `<div class="stat"><b class="hd">${n}</b><span>${l}</span></div>`).join('');
+
+  const trace = (s) => `<div class="trace mono"><div class="file">${s.file}</div>${s.lines.map((l) => `<div>${esc(l)}</div>`).join('')}</div>`;
+  $('#steps').innerHTML = steps.map((s, i) => `
+    <div class="step${i === 0 ? ' on' : ''}" data-step="${i}">
+      <button type="button"><span class="mono" style="font-size:13px">${s.n}</span><span class="hd">${esc(s.t)}</span></button>
+      <p>${esc(s.d)}</p>
+      <div class="m-only" style="margin-top:16px">${trace(s)}</div>
+    </div>`).join('');
+  $('#stage').innerHTML = steps.map((s, i) => `<div class="fx${i === 0 ? ' on' : ''}" data-frame="${i}">${trace(s)}</div>`).join('');
+  $('#jobs').innerHTML = jobs.map(([d, r, c, loc, b]) => `
+    <div class="exp"><div class="mono muted" style="font-size:13px">${d}</div>
+      <div><div class="hd" style="font-size:21px;font-weight:600;letter-spacing:-.015em">${r}</div><div class="muted" style="font-size:15px">${c} · ${loc}</div></div>
+      <div class="muted" style="font-size:15px">${esc(b)}</div></div>`).join('');
+  $('#skills').innerHTML = skills.map(([t, ai, items]) => `
+    <div><div style="display:flex;align-items:center;gap:10px;font-weight:500"><span style="width:8px;height:8px;border-radius:50%;background:${ai ? 'var(--accent)' : 'var(--ink)'}"></span>${esc(t)}</div>
+      <div class="muted" style="margin-top:12px;font-size:15px;line-height:1.8">${esc(items)}</div></div>`).join('');
+  let cat = 'all';
+  const catLabel = (id) => cats.find((c) => c[0] === id)[1];
+  $('#proj-count').textContent = projects.length;
+  const drawProjects = () => {
+    $('#proj-filters').innerHTML = cats.map(([id, label]) => `<button type="button" class="filter" data-cat="${id}" aria-pressed="${id === cat}">${esc(label)}</button>`).join('');
+    $('#proj-filters').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { cat = b.dataset.cat; drawProjects(); }));
+    $('#proj-grid').innerHTML = projects.filter((p) => cat === 'all' || p.cat === cat).map((p) => {
+      const inner = `<div class="mono muted" style="display:flex;justify-content:space-between;gap:12px;font-size:12px"><span>${esc(p.c)} · ${esc(catLabel(p.cat))}</span>${p.url ? '<span aria-hidden="true">↗</span>' : ''}</div>
+        <h3 class="hd" style="font-size:22px">${esc(p.t)}</h3>
+        <p class="muted" style="margin:0;flex:1;font-size:15px">${esc(p.d)}</p>
+        <div class="mono muted" style="font-size:12px">${esc(p.tools)}</div>`;
+      return p.url ? `<a class="card lift proj" href="${p.url}" target="_blank" rel="noopener">${inner}</a>` : `<div class="card proj">${inner}</div>`;
+    }).join('');
+  };
+  drawProjects();
+
+  /* ---------- hero demo loop ---------- */
+  const demoEls = [...document.querySelectorAll('[data-demo]')];
+  const toggle = $('#demo-toggle');
+  const PAUSE = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>';
+  const PLAY = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>';
+  let t = 3, playing = !reduced, timer;
+  const paint = () => demoEls.forEach((el) => { const on = t >= +el.dataset.demo; el.style.opacity = on ? 1 : 0; el.style.transform = on ? 'none' : 'translateY(6px)'; });
+  const next = () => { t = t >= 3 ? 0 : t + 1; paint(); timer = setTimeout(next, t === 3 ? 2400 : 900); };
+  const setPlaying = (p) => { playing = p; toggle.innerHTML = p ? PAUSE : PLAY; toggle.setAttribute('aria-label', p ? 'Pause the demo' : 'Play the demo'); clearTimeout(timer); if (p) timer = setTimeout(next, 2400); else { t = 3; paint(); } };
+  toggle.addEventListener('click', () => setPlaying(!playing));
+  paint(); setPlaying(playing);
+
+  /* ---------- liquid headline ---------- */
+  const liquid = $('#liquid'), turb = $('#lt-turb'), disp = $('#lt-disp');
+  if (!reduced && !coarse && liquid) {
+    let energy = 0, raf = 0, last = null, on = false;
+    const tick = () => {
+      raf = 0; energy *= 0.93;
+      const sc = Math.min(44, energy);
+      disp.setAttribute('scale', sc.toFixed(1));
+      turb.setAttribute('baseFrequency', '0.006 ' + (0.013 + Math.sin(performance.now() / 700) * 0.003).toFixed(4));
+      if (sc < 0.6) { energy = 0; if (on) { liquid.style.filter = ''; on = false; } return; }
+      if (!on) { liquid.style.filter = 'url(#lt)'; on = true; }
+      raf = requestAnimationFrame(tick);
+    };
+    liquid.addEventListener('mousemove', (e) => {
+      const v = last ? Math.hypot(e.clientX - last[0], e.clientY - last[1]) : 0;
+      last = [e.clientX, e.clientY];
+      energy = Math.min(44, energy + Math.min(9, v * 0.3) * 0.8);
+      if (!raf) raf = requestAnimationFrame(tick);
+    });
+    liquid.addEventListener('mouseleave', () => { last = null; });
+  }
+
+  /* ---------- pinned chapters ---------- */
+  const chap = $('#process'), stepEls = [...document.querySelectorAll('[data-step]')], frames = [...document.querySelectorAll('[data-frame]')];
+  let cur = 0;
+  const setStep = (i) => { if (i === cur) return; cur = i; stepEls.forEach((el, k) => el.classList.toggle('on', k === i)); frames.forEach((el, k) => el.classList.toggle('on', k === i)); };
+  stepEls.forEach((el, i) => el.querySelector('button').addEventListener('click', () => setStep(i)));
+  addEventListener('scroll', () => {
+    const r = chap.getBoundingClientRect(), span = r.height - innerHeight;
+    if (span <= 0) return;
+    setStep(Math.floor(Math.min(0.999, Math.max(0, -r.top / span)) * 3));
+  }, { passive: true });
+
+  /* ---------- agent dock + panel ----------
+     Scripted replies for the static page. To go live, replace reply()
+     with a fetch() to your agent's API and render what it returns. */
+  const log = $('#log'), input = $('#ask');
+  let flow = null, busy = false, opener = null;
+  const scroll = () => { log.scrollTop = log.scrollHeight; };
+  const add = (kind, text) => {
+    const el = document.createElement('div');
+    el.className = { bot: 'msg-bot', user: 'msg-user', tool: 'msg-tool mono' }[kind];
+    el.textContent = text; log.appendChild(el); scroll(); return el;
+  };
+  const addDraft = (text) => {
+    const el = document.createElement('div'); el.className = 'draft';
+    el.innerHTML = `<div class="dh mono">DRAFT · send_message → Arslan</div><div class="db"></div><div class="da"><button type="button" class="chip" style="background:var(--bg);color:var(--ink)">Approve and send</button><button type="button" class="chip" style="background:#fff;border:1px solid #cfcec7">Edit</button></div>`;
+    el.querySelector('.db').textContent = text;
+    const [ok, edit] = el.querySelectorAll('.da button');
+    ok.onclick = () => { el.querySelector('.da').remove(); add('tool', '↳ send_message · approved by visitor · delivered'); setTimeout(() => add('bot', 'Sent. Arslan has your callback request in his inbox.'), 500); };
+    edit.onclick = () => { el.querySelector('.da').remove(); add('bot', 'No problem. Tell me what to change and I will redraft it.'); flow = 'callback'; };
+    log.appendChild(el); scroll();
+  };
+  const reply = (text) => {
+    const low = text.toLowerCase();
+    if (flow === 'callback') { flow = null; return [['bot', "Here's the message I'll send him. Check it, then approve."], ['draft', 'Callback request\nFrom the visitor: ' + text]]; }
+    if (/call|reach|contact|email|touch|message/.test(low)) { flow = 'callback'; return [['bot', 'I would be happy to help you get in touch with Arslan. Could you please share your name, the phone number you would like him to call, and a brief note about what you would like to discuss?']]; }
+    if (/open|role|hire|avail|job/.test(low)) return [['bot', "Yes. He's open to senior full-stack and AI engineering roles, consulting and interesting projects. Want me to pass him a message?"]];
+    if (/rag|stack|vector|tool|model|llm/.test(low)) return [['tool', '↳ search_career · skills'], ['bot', 'RAG pipelines, function-calling agents, Qdrant, Pinecone and MongoDB Atlas Vector Search, with Gemini, OpenAI and Claude. Underneath: Next.js, Node, NestJS and AWS.']];
+    if (/ai|agent|built|project/.test(low)) return [['tool', '↳ search_career · projects'], ['bot', 'This agent, Email Triage, and RAG assistants with semantic search at Reach Group. Before AI: TAMM, Forex Worldwide, Vanilla and 12 more.']];
+    return [['bot', "I can tell you about Arslan's projects, skills and experience, or pass him a message. Try one of the suggestions below."]];
+  };
+  const send = (text) => {
+    text = (text || '').trim(); if (!text || busy) return;
+    add('user', text); input.value = ''; busy = true;
+    const dots = document.createElement('div'); dots.className = 'typing'; dots.setAttribute('aria-label', 'The agent is typing'); dots.innerHTML = '<i></i><i></i><i></i>';
+    log.appendChild(dots); scroll();
+    setTimeout(() => { dots.remove(); busy = false; reply(text).forEach(([k, v]) => (k === 'draft' ? addDraft(v) : add(k, v))); }, 900);
+  };
+  add('bot', "Hi! I'm Arslan's AI agent. Ask me about his projects, skills or experience, or I can help you get in touch with him.");
+  $('#chips').innerHTML = ['What has he built with AI?', 'Is he open to roles?', 'Ask Arslan to call me back'].map((c) => `<button type="button" class="chip">${c}</button>`).join('');
+  $('#chips').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => send(b.textContent)));
+  $('#compose').addEventListener('submit', (e) => { e.preventDefault(); send(input.value); });
+
+  const openAgent = (e) => { opener = e && e.currentTarget; document.body.classList.add('agent-open'); setTimeout(() => input.focus(), 50); };
+  const closeAgent = () => { document.body.classList.remove('agent-open'); (opener || $('.dock2')).focus(); };
+  const dockQ = $('#dock-q'), QS = ["Has he shipped RAG in production?", "What did he build for TAMM?", "Is he open to new roles?", "Ask Arslan to email me back"]; let qi = 0;
+  if (!reduced) setInterval(() => { if (document.body.classList.contains('agent-open')) return; qi = (qi + 1) % QS.length; dockQ.textContent = QS[qi]; dockQ.classList.remove('qin'); void dockQ.offsetWidth; dockQ.classList.add('qin'); }, 3200);
+  document.querySelectorAll('[data-open-agent]').forEach((b) => b.addEventListener('click', openAgent));
+  $('#agent-close').addEventListener('click', closeAgent);
+  $('#panel').addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAgent(); });
+})();
+</script>
+</body>
+</html>

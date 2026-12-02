@@ -1,20 +1,22 @@
 # Muhammad Arslan Riaz — Portfolio with an AI Agent
 
-A corporate-professional portfolio built with **Next.js 14**, featuring a live **AI agent** (RAG search + emailing the owner) powered by an **Express.js** backend, **Google Gemini** and a file-based vector index.
+A corporate-professional portfolio built with **Next.js 15**, featuring a live **AI agent** (RAG search + emailing the owner) powered by an **Express.js** backend, **Google Gemini** and a file-based vector index.
 
 ```
 arslan-portfolio/
-├── frontend/                  Next.js 14 (App Router, TypeScript, Tailwind)
-│   ├── src/data/              ★ ALL website content lives here — edit these JSON files only
-│   │   ├── site.json          name, tagline, nav, contact, SEO
-│   │   ├── profile.json       about text, stats, AI focus section
-│   │   ├── skills.json        skill groups
-│   │   ├── experience.json    jobs + education
-│   │   └── projects.json      featured + more projects
-│   ├── src/components/        one component per section
-│   │   └── chat/ChatWidget.tsx  floating agent chat UI + confirmation cards
-│   ├── src/lib/chatBus.ts     lets any button open the chat
-│   └── public/                CV pdf, images
+├── frontend/                  Next.js 15 (App Router, TypeScript, Tailwind)
+│   ├── src/data/              ★ content lives here — edit these JSON files
+│   │   ├── site.json          name, contact, nav, SEO (page + agent)
+│   │   ├── home.json          what the page shows: stats, work, all projects, process, jobs, toolkit, dock questions
+│   │   ├── profile.json       ┐
+│   │   ├── skills.json        │ what the agent knows (read by `npm run ingest`,
+│   │   ├── experience.json    │ not rendered on the page)
+│   │   └── projects.json      ┘
+│   ├── src/app/               layout (fonts, metadata), page, globals.css (design tokens + styles), icons
+│   ├── src/components/        Nav, Hero, Statement, Work, AllProjects, Process, Experience, Toolkit, Footer
+│   │   └── agent/             AgentDock, AgentPanel (chat + "Approve and send" drafts), OpenAgentButton
+│   ├── src/lib/agent.ts       backend calls, friendly errors, open-the-agent event
+│   └── public/                CV pdf, email-triage demo
 │
 └── backend/                   Express agent API
     ├── src/
@@ -37,7 +39,7 @@ arslan-portfolio/
 ## How the agent works
 
 1. **Ingest** (`npm run ingest`): reads the *same JSON files that render the website* plus any markdown in `backend/knowledge/`, converts them to natural-language documents, chunks them, embeds each chunk with Gemini `text-embedding-004`, and writes the vectors to `backend/data/vectors.json` (commit this file — it ships with the backend).
-2. **Ask**: the chat widget POSTs to `/api/chat`, which runs an **agent**: a Gemini function-calling loop (`backend/src/services/agent.service.js`) with two tools:
+2. **Ask**: the agent panel POSTs to `/api/chat`, which runs an **agent**: a Gemini function-calling loop (`backend/src/services/agent.service.js`) with two tools:
    - `search_portfolio`: RAG retrieval (Gemini embedding → cosine search → Cohere rerank). The agent answers only from what it returns.
    - `send_email_to_arslan`: emails the owner on a visitor's behalf (Resend, or SMTP via nodemailer; Reply-To set to the visitor). Call-back requests are sent as an email with the visitor's number.
 3. **Confirm**: action tools never run on the model's say-so. The server stores a *proposed* action and the widget shows a confirmation card; only the visitor's Confirm click (`POST /api/chat/actions`) executes it. Actions can only ever reach the owner, are validated server-side, expire after 15 minutes, and are capped per conversation, per day and per IP. Without email credentials (`RESEND_API_KEY` or SMTP) the agent drafts the email instead and the visitor sends it from their own email app ("Open in email app" / Copy). Nothing is ever faked as sent.
@@ -71,16 +73,15 @@ npm run dev                  # http://localhost:3000
 
 | I want to change…            | Edit…                                            |
 |------------------------------|--------------------------------------------------|
-| Name, tagline, links, nav    | `frontend/src/data/site.json`                    |
-| About text, stats, AI section| `frontend/src/data/profile.json`                 |
-| Skills                       | `frontend/src/data/skills.json`                  |
-| Jobs / education             | `frontend/src/data/experience.json`              |
-| Projects                     | `frontend/src/data/projects.json`                |
+| Name, contact links, nav, SEO| `frontend/src/data/site.json`                    |
+| What the page shows          | `frontend/src/data/home.json` (+ headline copy in the section components) |
+| What the agent knows         | `profile.json`, `skills.json`, `experience.json`, `projects.json` in `frontend/src/data/` |
 | What the agent knows extra   | add `.md` files in `backend/knowledge/`          |
-| Colors / fonts               | `frontend/tailwind.config.ts` + `src/app/layout.tsx` |
+| Colors                       | `:root` variables in `frontend/src/app/globals.css` |
+| Fonts                        | `frontend/src/app/layout.tsx` (next/font/google) |
 | LLM model, topK, rate limit  | `backend/src/config.js`                          |
 
-**After any content change**, run `cd backend && npm run ingest` so the agent learns it.
+**After changing what the agent knows**, run `cd backend && npm run ingest` so the agent learns it.
 
 ## Deployment
 

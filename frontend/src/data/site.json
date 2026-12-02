@@ -6,19 +6,33 @@
   "location": "Abu Dhabi, United Arab Emirates",
   "email": "arslanriaz152@gmail.com",
   "phone": "+971567379531",
+  "phoneDisplay": "+971 56 737 9531",
   "linkedin": "https://www.linkedin.com/in/muhammad-arslan-riaz-859a2315a/",
   "github": "",
   "resumeUrl": "/Muhammad_Arslan_Riaz_CV.pdf",
+  "url": "https://www.muhammadarslanriaz.com",
+  "careerStart": "2017-09",
   "nav": [
-    { "label": "About", "href": "#about" },
-    { "label": "Skills", "href": "#skills" },
-    { "label": "Experience", "href": "#experience" },
-    { "label": "Projects", "href": "#projects" },
-    { "label": "AI Agent", "href": "#ai" },
-    { "label": "Contact", "href": "#contact" }
+    {
+      "label": "Work",
+      "href": "#work"
+    },
+    {
+      "label": "Process",
+      "href": "#process"
+    },
+    {
+      "label": "Experience",
+      "href": "#experience"
+    },
+    {
+      "label": "All projects",
+      "href": "#projects"
+    }
   ],
   "seo": {
-    "title": "Muhammad Arslan Riaz — Full Stack & AI Engineer",
-    "description": "Senior Software Engineer in Abu Dhabi with 8+ years across MERN, Next.js, NestJS, AWS and applied AI. Ask my AI agent about my work, or let it help you get in touch with me."
+    "title": "Muhammad Arslan Riaz — Full-stack & AI engineer",
+    "description": "Senior Software Engineer in Abu Dhabi. I build web platforms and AI agents: RAG pipelines, tool-using agents and full-stack platforms used by 1M+ people.",
+    "ogDescription": "I build web platforms and AI agents. {years} years in production, from TAMM to RAG assistants."
   }
 }

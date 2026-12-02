@@ -1,88 +1,108 @@
 "use client";
 
-import site from "@/data/site.json";
-import profile from "@/data/profile.json";
-import { openChat } from "@/lib/chatBus";
+import { useEffect, useState } from "react";
+import { yearsOfExperience } from "@/lib/experience";
+import OpenAgentButton from "./agent/OpenAgentButton";
 
-const starterQuestions = [
-  "What AI projects has Arslan built?",
-  "Tell me about his work on TAMM",
-  "What's his experience with AWS?",
-];
+const LAST = 3; // the demo has three beats: tool call → answer → actions
+
+/** The looping "ask-arslan" window: shows one beat at a time, then holds the full answer. */
+function useDemoLoop() {
+  const [beat, setBeat] = useState(LAST);
+  const [playing, setPlaying] = useState(true);
+
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
+  }, []);
+
+  useEffect(() => {
+    if (!playing) {
+      setBeat(LAST);
+      return;
+    }
+    const timer = setTimeout(() => setBeat((b) => (b >= LAST ? 0 : b + 1)), beat === LAST ? 2400 : 900);
+    return () => clearTimeout(timer);
+  }, [playing, beat]);
+
+  return { beat, playing, toggle: () => setPlaying((p) => !p) };
+}
 
 export default function Hero() {
+  const { beat, playing, toggle } = useDemoLoop();
+  const show = (n: number) => ({
+    opacity: beat >= n ? 1 : 0,
+    transform: beat >= n ? "none" : "translateY(6px)",
+  });
+
   return (
-    <section id="top" className="border-b border-line bg-mist">
-      <div className="mx-auto grid max-w-content gap-12 px-6 py-20 md:grid-cols-[1.1fr_0.9fr] md:items-center md:py-28">
-        <div className="animate-rise">
-          <p className="eyebrow">{site.location}</p>
-          <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight text-ink md:text-5xl">
-            {site.name}
-          </h1>
-          <p className="mt-2 font-display text-xl font-semibold text-brand md:text-2xl">{site.title}</p>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed">{site.tagline}</p>
-
-          <div className="mt-8 flex flex-wrap gap-3">
-            <button
-              onClick={() => openChat()}
-              className="rounded-md bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
-            >
-              Talk to my AI agent
-            </button>
-            <a
-              href="#projects"
-              className="rounded-md border border-ink/20 bg-white px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
-            >
-              View projects
-            </a>
-            <a
-              href={site.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-md border border-ink/20 bg-white px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
-            >
-              LinkedIn
-            </a>
-          </div>
-
-          <dl className="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-4">
-            {profile.stats.map((s) => (
-              <div key={s.label}>
-                <dt className="sr-only">{s.label}</dt>
-                <dd className="font-display text-3xl font-bold text-ink">{s.value}</dd>
-                <dd className="mt-1 text-xs uppercase tracking-wide text-steel/80">{s.label}</dd>
-              </div>
-            ))}
-          </dl>
+    <section id="top" className="hero">
+      <div className="wrap">
+        <div className="pill mono en">
+          <i />
+          Senior Software Engineer at Reach Group · Abu Dhabi
+        </div>
+        <h1 className="hd en en2">
+          I build web platforms and <span className="it">AI agents</span>
+        </h1>
+        <p className="lead en en3">
+          Full-stack engineer with {yearsOfExperience()} years in production, from TAMM, Abu Dhabi&apos;s government services platform, to RAG
+          assistants. 1M+ users on what I&apos;ve built.
+        </p>
+        <div className="en en4 mt-7 flex flex-wrap justify-center gap-3">
+          <a className="btn btn-accent" href="#work">
+            See selected work
+          </a>
+          <OpenAgentButton className="btn btn-dark">
+            <span className="h-[7px] w-[7px] rounded-full bg-accent" />
+            Ask my AI agent
+          </OpenAgentButton>
         </div>
 
-        {/* Signature element: live RAG console */}
-        <div className="animate-rise rounded-xl border border-line bg-white shadow-sm" style={{ animationDelay: "120ms" }}>
-          <div className="flex items-center justify-between border-b border-line px-5 py-3">
-            <span className="font-mono text-xs text-steel">ask-arslan  ·  know my work, not just my resume            </span>
-            <span className="flex items-center gap-1.5 font-mono text-xs text-brand">
-              <span className="h-2 w-2 rounded-full bg-brand" aria-hidden /> live
-            </span>
-          </div>
-          <div className="space-y-4 px-5 py-6">
-            <p className="text-sm text-steel">
-            Not a brochure. A conversation.
-              <span className="font-mono text-xs text-steel/70"> actually reads my portfolio before answering.</span>
-            </p>
-            <div className="space-y-2">
-              {starterQuestions.map((q) => (
-                <button
-                  key={q}
-                  onClick={() => openChat(q)}
-                  className="block w-full rounded-lg border border-line bg-mist px-4 py-3 text-left text-sm font-medium text-ink transition-colors hover:border-brand hover:bg-brand-soft"
-                >
-                  &ldquo;{q}&rdquo;
+        <div className="frame en en5">
+          <div className="win">
+            <div className="win-bar">
+              <div className="flex items-center gap-2 font-medium">
+                <span className="h-2 w-2 rounded-full bg-[#5c7a5b]" />
+                ask-arslan
+              </div>
+              <div className="flex items-center gap-3">
+                <button type="button" className="iconbtn" aria-label={playing ? "Pause the demo" : "Play the demo"} onClick={toggle}>
+                  {playing ? (
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <rect x="6" y="5" width="4" height="14" />
+                      <rect x="14" y="5" width="4" height="14" />
+                    </svg>
+                  ) : (
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M7 5l12 7-12 7z" />
+                    </svg>
+                  )}
                 </button>
-              ))}
+              </div>
             </div>
-            <button onClick={() => openChat()} className="text-sm font-semibold text-brand hover:text-brand-dark">
-              Or ask your own question →
-            </button>
+            <div className="flex flex-1">
+              <div className="win-side d-only">
+                <div className="mono mb-1.5 !p-0 text-[11px]">ASK ABOUT</div>
+                <div className="on">RAG in production</div>
+                <div>The TAMM work</div>
+                <div>Stack and tooling</div>
+                <div>Availability</div>
+              </div>
+              <div className="win-main">
+                <div className="q">Has Arslan shipped RAG in production?</div>
+                <div className="fx mono text-[12px] text-[#5f605b]" style={show(1)}>
+                  ↳ search_career · 6 sources · reranked
+                </div>
+                <div className="fx max-w-[92%] leading-[1.5]" style={show(2)}>
+                  Yes. At Reach Group he leads AI features: LLM integrations, semantic search and RAG assistants. This agent is
+                  one of them, built on Gemini with Cohere reranking.
+                </div>
+                <div className="fx flex flex-wrap gap-2" style={show(3)}>
+                  <span className="tag-dark">Send Arslan a message</span>
+                  <span className="tag-line">Ask another</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

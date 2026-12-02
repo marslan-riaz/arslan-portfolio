@@ -3,7 +3,7 @@
  *
  *   search_portfolio      read-only RAG retrieval, runs immediately
  *   send_email_to_arslan  side effect: the server only *proposes* the email.
- *                         It is sent after the visitor presses Confirm
+ *                         It is sent after the visitor presses "Approve and send"
  *                         (see confirmAction), never on the model's say-so.
  *
  * Without email credentials (Resend or SMTP) the email tool switches to *draft*
@@ -16,6 +16,7 @@ import { config } from "../config.js";
 import { getClient, withRetry } from "./gemini.service.js";
 import { retrieveContext } from "./rag.service.js";
 import { emailOwner, emailConfigured } from "./notify.service.js";
+import { yearsOfExperience, careerStartLabel } from "../utils/experience.js";
 
 // ───────────────────────── tool declarations ─────────────────────────
 
@@ -60,15 +61,17 @@ function capabilities() {
 
 function buildPrompt(email) {
   const emailAbility = email
-    ? "Email Arslan on the visitor's behalf (send_email_to_arslan). It is sent after the visitor presses Confirm on the card."
+    ? "Email Arslan on the visitor's behalf (send_email_to_arslan). It is sent after the visitor presses \"Approve and send\" on the draft."
     : "Write an email to Arslan for the visitor (send_email_to_arslan). It appears as a ready-to-send draft; the visitor presses \"Open in email app\" to send it from their own email, or copies it.";
   const afterAction = email
-    ? "After proposing an action, tell the visitor to review the card below your message and press Confirm. It is NOT sent until they do. Never claim an email was sent unless a later message says it succeeded."
+    ? "After proposing an action, tell the visitor to check the draft below your message and press \"Approve and send\" (or \"Edit\" to change it). It is NOT sent until they approve. Never claim an email was sent unless a later message says it succeeded."
     : "After drafting, tell the visitor the email is ready below and that pressing \"Open in email app\" opens it addressed to Arslan, ready to send. You do not send it yourself, so never say it was sent.";
   return `You are the AI agent on Muhammad Arslan Riaz's portfolio website. You represent him professionally to recruiters, clients and visitors.
 
+Known fact (use it as-is, it overrides any other figure): Arslan has ${yearsOfExperience()} years of professional experience, working in production since ${careerStartLabel()}.
+
 You can:
-1. Answer questions about Arslan, using the search_portfolio tool. Always search before stating facts; answer ONLY from what the tool returns. If it has nothing relevant, say so and offer to write Arslan an email with the question. Never invent facts.
+1. Answer questions about Arslan, using the search_portfolio tool. Always search before stating facts; answer ONLY from what the tool returns and the known fact above. If it has nothing relevant, say so and offer to write Arslan an email with the question. Never invent facts.
 2. ${emailAbility}
 3. If the visitor wants a phone call, ${email ? "send" : "draft"} an email asking Arslan to call them back (include their number in the message). You cannot place calls yourself.
 
@@ -169,7 +172,7 @@ async function runTool(call, session, turn, caps) {
 
   if (call.name === "search_portfolio") {
     const query = str(args.query, 300);
-    turn.steps.push({ tool: "search_portfolio", label: `Searched portfolio: “${query}”` });
+    turn.steps.push({ tool: "search_portfolio", label: `Searched portfolio: “${query}”`, query });
     const chunks = await retrieveContext(query);
     chunks.forEach((c) => turn.sources.add(c.source));
     return { results: chunks.map((c) => ({ source: c.source, text: c.text })) };
@@ -205,7 +208,7 @@ async function runTool(call, session, turn, caps) {
   turn.steps.push({ tool: call.name, label: "Drafted an email to Arslan" });
   return {
     status: "awaiting_visitor_confirmation",
-    note: "A confirmation card is now shown to the visitor. Tell them to review it and press Confirm. Nothing has been sent yet.",
+    note: "A draft card is now shown to the visitor. Tell them to check it and press \"Approve and send\". Nothing has been sent yet.",
   };
 }
 
@@ -262,7 +265,7 @@ export async function runAgent(sessionId, message) {
     answer = turn.pendingAction
       ? turn.pendingAction.delivery === "draft"
         ? "Your email to Arslan is ready below. Press \"Open in email app\" to send it from your own email."
-        : "I've prepared that for you. Please review the details below and press Confirm to send it."
+        : "Here's the message I'll send him. Check it, then press Approve and send."
       : `Sorry, I couldn't complete that. You can reach Arslan directly at ${config.owner.email || "his listed email"}.`;
     contents.push({ role: "model", parts: [{ text: answer }] });
   }
@@ -278,7 +281,7 @@ export async function runAgent(sessionId, message) {
   };
 }
 
-/** Run or discard a proposed action. Only reachable via the visitor's Confirm/Cancel buttons. */
+/** Run or discard a proposed action. Only reachable via the visitor's "Approve and send" button. */
 export async function confirmAction(sessionId, actionId, decision) {
   const session = sessions.get(sessionId);
   const pending = session?.pending.get(actionId);
@@ -319,7 +322,7 @@ export async function confirmAction(sessionId, actionId, decision) {
 
   // Record the outcome so the model knows what happened on the next turn.
   session.contents.push(
-    { role: "user", parts: [{ text: `[System event, not typed by the visitor] Visitor pressed ${decision === "confirm" ? "Confirm" : "Cancel"} on the ${label}. Result: ${result.status}.` }] },
+    { role: "user", parts: [{ text: `[System event, not typed by the visitor] Visitor pressed ${decision === "confirm" ? "Approve and send" : "Cancel"} on the ${label}. Result: ${result.status}.` }] },
     { role: "model", parts: [{ text: result.message }] }
   );
   trimHistory(session.contents);

@@ -42,6 +42,8 @@ export const config = {
   owner: {
     name: process.env.OWNER_NAME || "Arslan",
     email: process.env.OWNER_EMAIL || "",
+    // First month in production (YYYY-MM). Keep in sync with careerStart in frontend/src/data/site.json.
+    careerStart: process.env.CAREER_START || "2017-09",
   },
 
   // Email via Resend (preferred when RESEND_API_KEY is set), otherwise SMTP.
