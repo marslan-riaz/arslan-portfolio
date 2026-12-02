@@ -100,6 +100,11 @@ button{font:inherit}
 @keyframes halo{0%,100%{box-shadow:0 0 0 1px rgba(143,166,142,.7),0 0 0 6px rgba(143,166,142,.16),0 20px 50px rgba(0,0,0,.55)}50%{box-shadow:0 0 0 1px rgba(143,166,142,.9),0 0 0 12px rgba(143,166,142,.22),0 20px 50px rgba(0,0,0,.55)}}.dock2{animation:halo 3s ease-in-out infinite;transition:transform .2s ease}.dock2:hover{transform:translate(-50%,-3px)!important}.dock2:active{transform:translate(-50%,0) scale(.99)!important}@keyframes qin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.qin{animation:qin .45s ease both}
 @media (prefers-reduced-motion:reduce){.dock2,.qin{animation:none}}
 @media (max-width:640px){.dock2{width:calc(100% - 24px)!important;bottom:12px!important;height:64px!important}.dock2 .dlabel{display:none}}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}@keyframes spin{to{--ang:360deg}}.dockA{background:conic-gradient(from var(--ang),#8fa68e,#2b302a 25%,#2b302a 55%,#c8c5ba 75%,#8fa68e);animation:spin 4s linear infinite;transition:transform .2s ease,box-shadow .2s}.dockA:hover{transform:translate(-50%,-3px)!important;box-shadow:0 0 56px rgba(143,166,142,.5),0 20px 50px rgba(0,0,0,.55)!important}.dockA:active{transform:translate(-50%,0) scale(.99)!important}@keyframes caret{50%{opacity:0}}.caret{animation:caret 1s steps(1) infinite}
+@media (prefers-reduced-motion:reduce){.dockA,.caret{animation:none}}
+@media (max-width:640px){.dockA{width:calc(100% - 24px)!important;bottom:12px!important}}
+@media (max-width:640px){.g3>*{min-width:0}.diagrow{display:flex!important;flex-wrap:wrap;gap:8px!important}.diagrow .lane{display:none}}
+@media (max-width:640px){.diagtools{grid-template-columns:1fr!important}}
 /* chapters */
 .chap-sec{height:200svh;position:relative}
 .sticky{position:sticky;top:0;height:100svh;padding:120px 0 72px}
@@ -137,7 +142,7 @@ button{font:inherit}
 @keyframes up{from{opacity:0;transform:translate(-50%,16px) scale(.98)}to{opacity:1;transform:translate(-50%,0)}}
 .panel{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:41;width:520px;height:min(640px,calc(100svh - 120px));display:none;flex-direction:column;border-radius:22px;background:var(--paper);color:var(--bg);overflow:hidden;box-shadow:0 0 0 1px #3a3d39,0 40px 100px rgba(0,0,0,.55)}
 body.agent-open .panel{display:flex;animation:up .35s cubic-bezier(.2,.7,.2,1) both}
-body.agent-open .dock,body.agent-open .dock2{display:none}
+body.agent-open .dock,body.agent-open .dock2,body.agent-open .dockA{display:none}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px 16px 22px;background:var(--surface);color:var(--ink)}
 .close{width:40px;height:40px;border:0;border-radius:12px;background:#333532;color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .log{flex:1;min-height:0;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.5}
@@ -183,7 +188,7 @@ body.agent-open .dock,body.agent-open .dock2{display:none}
   <div class="wrap">
     <a href="#top" class="hd" style="display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px;letter-spacing:-.01em"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Arslan Riaz</a>
     <nav class="navlinks" aria-label="Primary">
-      <a href="#work">Work</a><a href="#process">Process</a><a href="#experience">Experience</a><a href="#projects">All projects</a>
+      <a href="#work">Work</a><a href="#process">Process</a><a href="#experience">Experience</a><a href="#toolkit">Toolkit</a>
     </nav>
     <a class="btn btn-light" href="#contact" style="font-size:14px;padding:0 20px">Get in touch</a>
   </div>
@@ -204,7 +209,7 @@ body.agent-open .dock,body.agent-open .dock2{display:none}
       <div class="win">
         <div class="win-bar">
           <div style="display:flex;align-items:center;gap:8px;font-weight:500"><span style="width:8px;height:8px;border-radius:50%;background:#5c7a5b"></span>ask-arslan</div>
-          <div style="display:flex;align-items:center;gap:12px"><span class="d-only mono" style="font-size:11px;color:#5f605b">gemini · rag over career data</span>
+          <div style="display:flex;align-items:center;gap:12px"><span class="d-only mono" style="font-size:11px;color:#5f605b">llm agent · rag over career data</span>
             <button type="button" class="iconbtn" id="demo-toggle" aria-label="Pause the demo"></button></div>
         </div>
         <div style="display:flex;flex:1">
@@ -212,7 +217,7 @@ body.agent-open .dock,body.agent-open .dock2{display:none}
           <div class="win-main">
             <div class="q">Has Arslan shipped RAG in production?</div>
             <div class="fx mono" data-demo="1" style="font-size:12px;color:#5f605b">↳ search_career · 6 sources · reranked</div>
-            <div class="fx" data-demo="2" style="max-width:92%;line-height:1.5">Yes. At Reach Group he leads AI features: LLM integrations, semantic search and RAG assistants. This agent is one of them, built on Gemini with Cohere reranking.</div>
+            <div class="fx" data-demo="2" style="max-width:92%;line-height:1.5">Yes. At Reach Group he leads AI features: LLM integrations, semantic search and RAG assistants. This agent is one of them: a model-agnostic, tool-calling loop with RAG and reranking.</div>
             <div class="fx" data-demo="3" style="display:flex;flex-wrap:wrap;gap:8px"><span class="tag-dark">Send Arslan a message</span><span class="tag-line">Ask another</span></div>
           </div>
         </div>
@@ -224,7 +229,7 @@ body.agent-open .dock,body.agent-open .dock2{display:none}
 <!-- STATEMENT -->
 <section class="scr statement" style="display:flex">
   <div class="wrap">
-    <h2 class="hd" id="liquid">From government portals to <span class="it">AI agents.</span></h2>
+    <h2 class="hd" id="liquid">From platforms millions use to <span class="it" style="white-space:nowrap">AI agents.</span></h2>
     <div class="g2">
       <p style="margin:0;max-width:560px;font-size:19px" class="muted">I've shipped on MERN, Next.js, NestJS, React Native and AWS serverless for eight years: TAMM, fintech, CRMs, marketplaces. Before that, Unity games for children with visual impairments. For the last two years, applied AI: embeddings, vector databases, RAG and agents that use tools.</p>
       <div class="stats" id="stats"></div>
@@ -233,28 +238,19 @@ body.agent-open .dock,body.agent-open .dock2{display:none}
 </section>
 
 <!-- WORK -->
-<section id="work" class="scr" style="min-height:0">
+<section id="work" class="scr">
   <div class="wrap">
     <h2 class="h2 hd" style="max-width:900px">Selected work. <span class="muted">Platforms in production, and the agents I build now.</span></h2>
     <div class="g3" style="margin-top:56px">
       <button type="button" class="card lift span2 ai" data-open-agent style="background: radial-gradient(80% 60% at 0% 0%, #313a30 0%, #262626 60%); border: 1px solid #56654f;grid-column:span 2;display:flex;flex-direction:column;gap:28px;padding:32px;min-height:520px;color:var(--ink);text-align:left;cursor:pointer">
-        <div class="mono muted" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;width:100%;font-size:12px"><span style="display: inline-flex; align-items: center; gap: 12px"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #8fa68e; color: #1c1c1c; font-family: 'Geist Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.02em"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"></path></svg>AI project</span>Personal · live · try it</span><span>Express · Gemini · Cohere · Next.js</span></div>
-        <div class="diagram mono">
-          <div style="display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;gap:14px">
-            <span class="node">question</span><div class="lane"></div><span class="node">retrieve + rerank</span><div class="lane b"></div><span class="node" style="padding:10px 14px;background:var(--accent);color:var(--bg)">gemini</span>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
-            <div style="display:flex;flex-direction:column;gap:8px"><div class="lane"></div><span class="node">answer</span></div>
-            <div style="display:flex;flex-direction:column;gap:8px"><div class="lane b"></div><span class="node">cite sources</span></div>
-            <div style="display:flex;flex-direction:column;gap:8px"><div class="lane c"></div><span class="node">send_message ✓</span></div>
-          </div>
-        </div>
-        <div><h3 class="hd" style="font-size:30px;letter-spacing:-.025em">Portfolio AI agent</h3>
+        <div class="mono muted" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;width:100%;font-size:12px"><span style="display: inline-flex; align-items: center; gap: 12px"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #8fa68e; color: #1c1c1c; font-family: 'Geist Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.02em"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"></path></svg>AI project</span>Personal · live · try it</span><span>Express · Any LLM · RAG · Next.js</span></div>
+        <div style="flex: 1; width: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 24px; border-radius: 14px; background: #1f211f; font-family: 'Geist Mono', monospace; font-size: 12px; color: #c9cbc4"><div class="diagrow" style="display: grid; grid-template-columns: auto 1fr auto 1fr auto; align-items: center; gap: 12px"><span style="padding: 8px 12px; border-radius: 8px; background: #2d302c">visitor question</span><div class="lane"></div><span style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 16px; border-radius: 10px; background: #2a3229; border: 1px solid #8fa68e; color: #f1f1ef"><span style="font-weight: 500">agent</span><span style="font-size: 10px; color: #8fa68e">any LLM · tool calling</span></span><div class="lane b"></div><span style="padding: 8px 12px; border-radius: 8px; background: #2d302c">answer + sources</span></div><div style="display: flex; justify-content: center"><span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; border: 1px dashed #56654f; color: #8fa68e; font-size: 11px"><span class="sync">↻</span>reason → act → observe · loops until done</span></div><div class="diagtools" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px"><div style="display: flex; flex-direction: column; gap: 8px"><div class="lane"></div><span style="display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 8px; background: #2d302c"><span>search_portfolio</span><span style="font-size: 10px; color: #9a9b96">RAG over career data</span></span></div><div style="display: flex; flex-direction: column; gap: 8px"><div class="lane b"></div><span style="display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 8px; background: #2d302c"><span>rerank</span><span style="font-size: 10px; color: #9a9b96">keeps the best matches</span></span></div><div style="display: flex; flex-direction: column; gap: 8px"><div class="lane c"></div><span style="display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 8px; background: #2d302c; border: 1px dashed #8fa68e"><span>send_message</span><span style="font-size: 10px; color: #8fa68e">waits for visitor approval</span></span></div></div></div>
+<div><h3 class="hd" style="font-size:30px;letter-spacing:-.025em">Portfolio AI agent</h3>
           <p class="muted" style="margin:8px 0 0;max-width:560px">Answers questions from my career data with RAG, and drafts a message to me that the visitor approves before it sends.</p></div>
       </button>
       <a class="card lift" href="https://tamm.abudhabi" style="display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:32px;min-height:520px;background:var(--sand);border-color:var(--sand);color:var(--bg)">
-        <div class="mono" style="font-size:12px;color:#454442">Systems Ltd · Government</div>
-        <div class="hd" style="font-size:clamp(64px,7vw,104px);font-weight:800;font-stretch:125%;letter-spacing:-.05em;line-height:.9">TAMM</div>
+        <div class="mono" style="font-size:12px;color:#454442">Government</div>
+        <div style="container-type: inline-size"><div class="hd" style="font-size: 27cqw; font-weight: 800; font-stretch: 112%; letter-spacing: -0.04em; line-height: 0.9; white-space: nowrap">TAMM</div></div>
         <div><h3 class="hd">Abu Dhabi Government services</h3><p style="margin:8px 0 0;color:#454442">One platform for government services, used by millions of residents. Node.js on TAMM OS.</p></div>
       </a>
     </div>
@@ -328,18 +324,8 @@ body.agent-open .dock,body.agent-open .dock2{display:none}
 </a>
 
 </div>
-  </div>
-</section>
-
-<!-- ALL PROJECTS -->
-<section id="projects" class="scr" style="min-height:0;padding-top:120px">
-  <div class="wrap">
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px">
-      <h2 class="h2 hd">All projects. <span class="muted"><span id="proj-count"></span> more, from 2017 on.</span></h2>
-      <div role="group" aria-label="Filter projects" id="proj-filters" style="display:flex;flex-wrap:wrap;gap:8px"></div>
-    </div>
-    <div class="g3" id="proj-grid" style="margin-top:40px"></div>
-  </div>
+  <p style="margin: 32px 0 0; font-size: 16px; color: #9a9b96">Plus 12 more projects: marketplaces, bookings, ed-tech and games. <a class="ul" href="#projects" style="color: #f1f1ef; font-weight: 500">See them all ↓</a></p>
+</div>
 </section>
 
 <!-- PROCESS -->
@@ -371,6 +357,13 @@ body.agent-open .dock,body.agent-open .dock2{display:none}
   </div>
 </section>
 
+<!-- MORE PROJECTS -->
+<section id="projects" class="scr">
+  <div class="wrap">
+    <h2 class="h2 hd">More projects. <span class="muted">Marketplaces, bookings, ed-tech and games.</span></h2>
+    <div class="g3" id="more" style="column-gap:48px;row-gap:0;margin-top:48px"></div>
+  </div>
+</section>
 </main>
 
 <footer id="contact" class="scr closing" style="display:flex;padding-bottom:120px">
@@ -395,7 +388,7 @@ body.agent-open .dock,body.agent-open .dock2{display:none}
 </footer>
 
 <!-- AGENT DOCK + PANEL -->
-<button type="button" class="dock2" data-open-agent aria-label="Open Arslan's AI agent" style="position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 40; width: 580px; max-width: calc(100% - 24px); height: 68px; display: flex; align-items: center; gap: 14px; padding: 0 10px 0 10px; box-sizing: border-box; border: 0; border-radius: 999px; background: #f1f1ef; color: #1c1c1c; font: inherit; cursor: pointer"><span style="flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #1c1c1c; color: #8fa68e"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; text-align: left; line-height: 1.25"><span class="dlabel" style="display: inline-flex; align-items: center; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 11px; color: #4b5a4a; letter-spacing: 0.02em"><span style="width: 6px; height: 6px; border-radius: 50%; background: #5c7a5b"></span>ARSLAN'S AI AGENT · ONLINE</span><span class="qin" id="dock-q" style="max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 16px; font-weight: 500">Has he shipped RAG in production?</span></span><span style="flex: none; display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 999px; background: #1c1c1c; color: #f1f1ef; font-size: 15px; font-weight: 500">Ask<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></button>
+<button type="button" class="dockA" data-open-agent aria-label="Open Arslan's AI agent" style="position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 40; width: 600px; max-width: calc(100% - 24px); padding: 1.5px; border: 0; border-radius: 999px; box-shadow: 0 0 40px rgba(143,166,142,.35), 0 20px 50px rgba(0,0,0,.55); font: inherit; color: #f1f1ef; cursor: pointer"><span style="display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 8px 0 20px; border-radius: 999px; background: #1a1c1a"><span style="flex: none; color: #8fa68e; display: grid"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"></path></svg></span><span style="flex: 1; min-width: 0; text-align: left; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><span id="dock-q">Has he shipped RAG in production?</span><span class="caret" style="color: #8fa68e">|</span></span><span style="flex: none; display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 999px; background: #8fa68e; color: #1c1c1c; font-size: 15px; font-weight: 500">Ask my agent</span></span></button>
 <div class="panel" role="dialog" aria-label="Arslan's AI Agent" id="panel">
   <div class="panel-head">
     <div><div class="hd" style="font-size:17px;font-weight:600;letter-spacing:-.01em">Arslan's AI Agent</div><div class="mono muted" style="font-size:12px">Ask about my work, or reach me</div></div>
@@ -430,25 +423,24 @@ body.agent-open .dock,body.agent-open .dock2{display:none}
   const steps = [
     { n: '01', t: 'Scope it with the people who use it', d: "I've run client projects directly since 2018: requirements, estimates, demos and the trade-offs, with no layer in between.", file: 'brief.md', lines: ['users: residents, admins', 'must: payments, bookings', 'later: AI search', 'demo: every two weeks'] },
     { n: '02', t: 'Build the platform end to end', d: 'Next.js or React in front, Node, NestJS or Spring behind it, MongoDB or SQL underneath, deployed on AWS or Azure.', file: 'stack.ts', lines: ['web: next.js · tailwind', 'api: nestjs · rest', 'db: mongodb', 'cloud: aws serverless'] },
-    { n: '03', t: 'Add the AI layer that earns its place', d: "Embeddings, vector search and RAG over the client's own data, with tool calls the user approves before anything is sent.", file: 'agent.trace', lines: ['embed(query) → qdrant', 'top_k 6 → rerank', 'gemini.generate(tools)', 'send_message: awaiting approval'] }
+    { n: '03', t: 'Add the AI layer that earns its place', d: "Embeddings, vector search and RAG over the client's own data, with tool calls the user approves before anything is sent.", file: 'agent.trace', lines: ['embed(query) → qdrant', 'top_k 6 → rerank', 'llm.generate(tools)', 'send_message: awaiting approval'] }
   ];
   const jobs = [
     ['2023 — now', 'Senior Software Engineer', 'Reach Group', 'Abu Dhabi', 'Leads enterprise platform work and the AI features: LLMs, semantic search, RAG.'],
-    ['2022 — 2023', 'Consultant Developer', 'Systems Ltd', 'Lahore', 'National-scale government systems, including TAMM, and React Native apps.'],
+    ['2022 — 2023', 'Consultant Developer', 'Systems Ltd', 'Lahore', 'National-scale government and enterprise systems, and React Native apps.'],
     ['2020 — 2022', 'Full Stack Developer', 'Renesis Tech', 'Lahore', 'Job marketplaces, a paid video platform, serverless AWS fintech.'],
     ['2018 — 2020', 'Senior Web Developer', 'GeniTeam', 'Lahore', 'Led client projects end to end; accessible Unity 3D games for children.'],
     ['2017 — 2018', 'Software Engineer', 'EagleIA', 'Lahore', 'An events platform and a taxi-bidding marketplace, idea to launch.']
   ];
   const skills = [
-    ['AI & ML', true, 'RAG · Gemini · OpenAI · embeddings · Qdrant · Pinecone · vector search · prompt engineering · LangChain'],
+    ['AI & ML', true, 'RAG · AI agents · any LLM (OpenAI, Claude, Gemini, open-source) · embeddings · Qdrant · Pinecone · vector search · prompt engineering · LangChain'],
     ['Frontend', false, 'React · Next.js · React Native · Angular · TypeScript · Tailwind CSS · HTML/CSS · EJS'],
     ['Backend', false, 'Node.js · Express · NestJS · Sails.js · REST APIs · PHP · Java/Spring · .NET'],
     ['Databases', false, 'MongoDB · SQL · Oracle · Sanity CMS · Strapi'],
     ['Cloud & DevOps', false, 'AWS · AWS Serverless · Azure · Docker · CI/CD · Git/SVN'],
     ['Ways of working', false, 'Unity 3D · client communication · team leadership · Agile']
   ];
-  const projects = [{"t": "Taqatwar Pakistan", "c": "Systems Ltd", "url": "https://portal.taqatwarpakistan.org/", "d": "Government-backed funding and charity platform for Unity Food, supporting nationwide welfare programs.", "tools": "Angular · .NET", "cat": "gov"}, {"t": "Delios CRM", "c": "Contract", "url": "https://admin.xeonda.com/", "d": "Customer relationship management on a serverless AWS architecture.", "tools": "AWS Serverless · React", "cat": "gov"}, {"t": "Sybo", "c": "GeniTeam", "url": "http://sybo.io/", "d": "Survey platform running market research on behalf of companies.", "tools": "React · Node.js · MongoDB", "cat": "gov"}, {"t": "Texlenet", "c": "Renesis Tech", "url": "https://www.texlenet.com/", "d": "Jobs and resources marketplace connecting the textile industry.", "tools": "NestJS · React · MongoDB", "cat": "market"}, {"t": "Stardeous", "c": "Renesis Tech", "url": "", "d": "Video platform in the spirit of YouTube, with paid content for creators.", "tools": "React · Node.js · MongoDB", "cat": "market"}, {"t": "PresentMate", "c": "EagleIA", "url": "https://presentmate.com/", "d": "Connects professionals to industry events and expert-led training, as attendees or speakers.", "tools": "Angular · Java Spring · MongoDB", "cat": "market"}, {"t": "GobidTaxi", "c": "EagleIA", "url": "", "d": "Ride marketplace where drivers bid on trips, so riders get the best price.", "tools": "Angular · Java Spring · MongoDB", "cat": "market"}, {"t": "KleanKars", "c": "GeniTeam", "url": "https://kleankars.com/", "d": "On-demand car wash booking with payments and scheduling.", "tools": "React · Sails.js · SQL · AWS", "cat": "book"}, {"t": "Kate Somerville", "c": "GeniTeam", "url": "https://www.katesomerville.com", "d": "E-commerce modules for a major US skincare brand.", "tools": "Node.js · React · MongoDB", "cat": "book"}, {"t": "The NOW Massage", "c": "GeniTeam", "url": "https://thenowmassage.com/", "d": "Booking modules for a multi-branch massage boutique chain.", "tools": "Node.js · EJS · SQL", "cat": "book"}, {"t": "Xcademy", "c": "GeniTeam", "url": "https://www.xcademy.com/", "d": "Ed-tech platform teaching creators to grow on YouTube. Led it from the start.", "tools": "Sanity · React · MongoDB", "cat": "learn"}, {"t": "N2Y Accessible Games", "c": "GeniTeam", "url": "https://www.n2y.com/l3-skills/", "d": "100 web games for children, including visually impaired kids and kids with disabilities.", "tools": "Unity 3D", "cat": "learn"}];
-  const cats = [["all", "All"], ["gov", "Government & enterprise"], ["market", "Marketplaces & media"], ["book", "Bookings & e-commerce"], ["learn", "Ed-tech & games"]];
+  const more = [["Taqatwar Pakistan", "Systems Ltd", "Welfare funding platform · Angular, .NET"], ["Texlenet", "Renesis Tech", "Textile jobs marketplace · NestJS, React"], ["Stardeous", "Renesis Tech", "Paid video platform · React, Node.js"], ["Delios CRM", "Contract", "Serverless CRM · AWS, React"], ["KleanKars", "GeniTeam", "Car wash booking · React, Sails.js"], ["Kate Somerville", "GeniTeam", "Skincare e-commerce · Node.js, React"], ["The NOW Massage", "GeniTeam", "Multi-branch booking · Node.js, SQL"], ["Xcademy", "GeniTeam", "YouTube growth ed-tech · Sanity, React"], ["Sybo", "GeniTeam", "Market research surveys · React, Node.js"], ["N2Y Accessible Games", "GeniTeam", "100 web games for children · Unity 3D"], ["PresentMate", "EagleIA", "Industry events and training · Angular, Spring"], ["GobidTaxi", "EagleIA", "Drivers bid on rides · Angular, Spring"]];
 
   /* ---------- render lists ---------- */
   $('#stats').innerHTML = stats.map(([n, l]) => `<div class="stat"><b class="hd">${n}</b><span>${l}</span></div>`).join('');
@@ -468,21 +460,9 @@ body.agent-open .dock,body.agent-open .dock2{display:none}
   $('#skills').innerHTML = skills.map(([t, ai, items]) => `
     <div><div style="display:flex;align-items:center;gap:10px;font-weight:500"><span style="width:8px;height:8px;border-radius:50%;background:${ai ? 'var(--accent)' : 'var(--ink)'}"></span>${esc(t)}</div>
       <div class="muted" style="margin-top:12px;font-size:15px;line-height:1.8">${esc(items)}</div></div>`).join('');
-  let cat = 'all';
-  const catLabel = (id) => cats.find((c) => c[0] === id)[1];
-  $('#proj-count').textContent = projects.length;
-  const drawProjects = () => {
-    $('#proj-filters').innerHTML = cats.map(([id, label]) => `<button type="button" class="filter" data-cat="${id}" aria-pressed="${id === cat}">${esc(label)}</button>`).join('');
-    $('#proj-filters').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { cat = b.dataset.cat; drawProjects(); }));
-    $('#proj-grid').innerHTML = projects.filter((p) => cat === 'all' || p.cat === cat).map((p) => {
-      const inner = `<div class="mono muted" style="display:flex;justify-content:space-between;gap:12px;font-size:12px"><span>${esc(p.c)} · ${esc(catLabel(p.cat))}</span>${p.url ? '<span aria-hidden="true">↗</span>' : ''}</div>
-        <h3 class="hd" style="font-size:22px">${esc(p.t)}</h3>
-        <p class="muted" style="margin:0;flex:1;font-size:15px">${esc(p.d)}</p>
-        <div class="mono muted" style="font-size:12px">${esc(p.tools)}</div>`;
-      return p.url ? `<a class="card lift proj" href="${p.url}" target="_blank" rel="noopener">${inner}</a>` : `<div class="card proj">${inner}</div>`;
-    }).join('');
-  };
-  drawProjects();
+  $('#more').innerHTML = more.map(([t, c, d]) => `
+    <div class="more"><div style="display:flex;justify-content:space-between;gap:12px"><span style="font-weight:500">${esc(t)}</span><span class="mono muted" style="font-size:11px">${c}</span></div>
+      <div class="muted" style="margin-top:2px;font-size:14px">${esc(d)}</div></div>`).join('');
 
   /* ---------- hero demo loop ---------- */
   const demoEls = [...document.querySelectorAll('[data-demo]')];
@@ -554,7 +534,7 @@ body.agent-open .dock,body.agent-open .dock2{display:none}
     if (flow === 'callback') { flow = null; return [['bot', "Here's the message I'll send him. Check it, then approve."], ['draft', 'Callback request\nFrom the visitor: ' + text]]; }
     if (/call|reach|contact|email|touch|message/.test(low)) { flow = 'callback'; return [['bot', 'I would be happy to help you get in touch with Arslan. Could you please share your name, the phone number you would like him to call, and a brief note about what you would like to discuss?']]; }
     if (/open|role|hire|avail|job/.test(low)) return [['bot', "Yes. He's open to senior full-stack and AI engineering roles, consulting and interesting projects. Want me to pass him a message?"]];
-    if (/rag|stack|vector|tool|model|llm/.test(low)) return [['tool', '↳ search_career · skills'], ['bot', 'RAG pipelines, function-calling agents, Qdrant, Pinecone and MongoDB Atlas Vector Search, with Gemini, OpenAI and Claude. Underneath: Next.js, Node, NestJS and AWS.']];
+    if (/rag|stack|vector|tool|model|llm/.test(low)) return [['tool', '↳ search_career · skills'], ['bot', 'RAG pipelines, function-calling agents, Qdrant, Pinecone and MongoDB Atlas Vector Search, with any LLM: OpenAI, Claude, Gemini or open-source models. Underneath: Next.js, Node, NestJS and AWS.']];
     if (/ai|agent|built|project/.test(low)) return [['tool', '↳ search_career · projects'], ['bot', 'This agent, Email Triage, and RAG assistants with semantic search at Reach Group. Before AI: TAMM, Forex Worldwide, Vanilla and 12 more.']];
     return [['bot', "I can tell you about Arslan's projects, skills and experience, or pass him a message. Try one of the suggestions below."]];
   };
@@ -571,9 +551,13 @@ body.agent-open .dock,body.agent-open .dock2{display:none}
   $('#compose').addEventListener('submit', (e) => { e.preventDefault(); send(input.value); });
 
   const openAgent = (e) => { opener = e && e.currentTarget; document.body.classList.add('agent-open'); setTimeout(() => input.focus(), 50); };
-  const closeAgent = () => { document.body.classList.remove('agent-open'); (opener || $('.dock2')).focus(); };
-  const dockQ = $('#dock-q'), QS = ["Has he shipped RAG in production?", "What did he build for TAMM?", "Is he open to new roles?", "Ask Arslan to email me back"]; let qi = 0;
-  if (!reduced) setInterval(() => { if (document.body.classList.contains('agent-open')) return; qi = (qi + 1) % QS.length; dockQ.textContent = QS[qi]; dockQ.classList.remove('qin'); void dockQ.offsetWidth; dockQ.classList.add('qin'); }, 3200);
+  const closeAgent = () => { document.body.classList.remove('agent-open'); (opener || $('.dockA')).focus(); };
+  const dockQ = $('#dock-q'), QS = ["Has he shipped RAG in production?", "What did he build for TAMM?", "Is he open to new roles?", "Email Arslan for me"];
+  if (!reduced) { let qi = 0, n = QS[0].length, dir = -1;
+    const step = () => { const q = QS[qi]; n += dir; let wait = dir > 0 ? 45 : 22;
+      if (n >= q.length) { dir = -1; wait = 1800; } if (n <= 0) { dir = 1; qi = (qi + 1) % QS.length; wait = 350; }
+      dockQ.textContent = q.slice(0, Math.max(0, n)); setTimeout(step, wait); };
+    setTimeout(step, 2500); }
   document.querySelectorAll('[data-open-agent]').forEach((b) => b.addEventListener('click', openAgent));
   $('#agent-close').addEventListener('click', closeAgent);
   $('#panel').addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAgent(); });

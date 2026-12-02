@@ -143,11 +143,8 @@
 
   /* lists */
   .exp { display: grid; grid-template-columns: 200px minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; padding: 22px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
-  /* all projects (filter pills + cards) */
-  .filter { min-height: 40px; padding: 0 16px; border: 1px solid #3a3d39; border-radius: 999px; background: transparent; color: var(--ink); font-size: 14px; cursor: pointer; transition: background .18s, color .18s, transform .18s; }
-  .filter:hover { border-color: var(--ink); }
-  .filter[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .proj { display: flex; flex-direction: column; gap: 12px; min-height: 220px; padding: 24px; border-radius: 18px; }
+  /* more projects (compact list) */
+  .more { padding: 18px 0; border-bottom: 1px solid var(--line); }
 
   /* closing + footer */
   .closing .wrap { width: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 64px; min-height: calc(100svh - 240px); }
@@ -157,16 +154,13 @@
   .foot-cols .mono { font-size: 12px; color: var(--muted); }
 
   /* agent dock + panel */
-  /* light command bar with a pulsing sage halo; .dock-q slides in each rotated question */
-  .dock { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 40; width: 580px; max-width: calc(100% - 24px); height: 68px; display: flex; align-items: center; gap: 14px; padding: 0 10px; border: 0; border-radius: 999px; background: var(--paper); color: var(--bg); cursor: pointer; animation: halo 3s ease-in-out infinite; transition: transform .2s ease; }
-  .dock:hover { transform: translate(-50%, -3px); }
+  /* dark command bar inside a rotating sage gradient border (the 1.5px padding is the border), with a sage glow */
+  .dock { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 40; width: 600px; max-width: calc(100% - 24px); padding: 1.5px; border: 0; border-radius: 999px; background: conic-gradient(from var(--ang), #8fa68e, #2b302a 25%, #2b302a 55%, #c8c5ba 75%, #8fa68e); box-shadow: 0 0 40px rgba(143, 166, 142, .35), 0 20px 50px rgba(0, 0, 0, .55); color: var(--ink); cursor: pointer; animation: spin 4s linear infinite; transition: transform .2s ease, box-shadow .2s; }
+  .dock:hover { transform: translate(-50%, -3px); box-shadow: 0 0 56px rgba(143, 166, 142, .5), 0 20px 50px rgba(0, 0, 0, .55); }
   .dock:active { transform: translate(-50%, 0) scale(.99); }
-  .dock .dock-icon { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--bg); color: var(--accent); }
-  .dock .dlabel { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #4b5a4a; letter-spacing: .02em; }
-  .dock .dlabel-dot { width: 6px; height: 6px; border-radius: 50%; background: #5c7a5b; }
-  .dock .dock-q { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 16px; font-weight: 500; }
-  .dock .ask { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 999px; background: var(--bg); color: var(--ink); font-size: 15px; font-weight: 500; }
-  .qin { animation: qin .45s ease both; }
+  .dock .dock-inner { display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 8px 0 20px; border-radius: 999px; background: #1a1c1a; }
+  .dock .ask { flex: none; display: inline-flex; align-items: center; height: 48px; padding: 0 20px; border-radius: 999px; background: var(--accent); color: var(--bg); font-size: 15px; font-weight: 500; }
+  .caret { animation: caret 1s steps(1) infinite; }
   .panel { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 41; width: 520px; height: min(640px, calc(100svh - 120px)); display: none; flex-direction: column; border-radius: 22px; background: var(--paper); color: var(--bg); overflow: hidden; box-shadow: 0 0 0 1px #3a3d39, 0 40px 100px rgba(0, 0, 0, .55); }
   body.agent-open .panel { display: flex; animation: up .35s cubic-bezier(.2, .7, .2, 1) both; }
   body.agent-open .dock { display: none; }
@@ -203,26 +197,23 @@
     .m-only { display: block; }
     .g3, .g2, .stats, .chap, .foot-cols { grid-template-columns: 1fr; }
     .span2 { grid-column: auto !important; }
-    /* Fix for the design: its agent diagram is wider than a phone column, which
-       made the whole page scroll sideways. Let the cards shrink and the diagram wrap. */
+    /* Let cards shrink below the agent diagram's width, and wrap the diagram, so the page never scrolls sideways. */
     .g3 > * { min-width: 0; }
-    .diagram-flow, .diagram-split { display: flex !important; flex-wrap: wrap; gap: 10px 8px !important; }
-    .diagram-flow .lane { flex: 1 1 16px; min-width: 16px; }
-    .diagram-split > * { flex: 1 1 auto; }
-    .diagram .node { white-space: nowrap; }
+    .diagrow { display: flex !important; flex-wrap: wrap; gap: 8px !important; }
+    .diagrow .lane { display: none; }
+    .diagtools { grid-template-columns: 1fr !important; }
     .chap-sec { height: auto; }
     .sticky-stage { position: static; height: auto; }
     .step p { display: block; }
     .exp { grid-template-columns: 1fr; gap: 6px; }
     .closeword { font-size: 84px; }
     .statement .wrap, .closing .wrap { min-height: 0; }
-    .dock { width: calc(100% - 24px); bottom: 12px; height: 64px; }
-    .dock .dlabel { display: none; }
+    .dock { width: calc(100% - 24px); bottom: 12px; }
     .panel { width: 100%; bottom: 0; height: 86svh; border-radius: 22px 22px 0 0; }
     .closing { padding-bottom: 120px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .en, .lane::after, .typing i, .dock, .qin, body.agent-open .panel { animation: none; }
+    .en, .lane::after, .typing i, .dock, .caret, body.agent-open .panel { animation: none; }
     .sorting, .lock, .sync { animation: none; }
     .fx, .btn, .lift { transition: none; }
   }
@@ -230,11 +221,10 @@
 
 @keyframes enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes pulse { 0% { left: 0; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
-@keyframes halo {
-  0%, 100% { box-shadow: 0 0 0 1px rgba(143, 166, 142, .7), 0 0 0 6px rgba(143, 166, 142, .16), 0 20px 50px rgba(0, 0, 0, .55); }
-  50% { box-shadow: 0 0 0 1px rgba(143, 166, 142, .9), 0 0 0 12px rgba(143, 166, 142, .22), 0 20px 50px rgba(0, 0, 0, .55); }
-}
-@keyframes qin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* registered so the conic-gradient angle on .dock can animate */
+@property --ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes spin { to { --ang: 360deg; } }
+@keyframes caret { 50% { opacity: 0; } }
 @keyframes up { from { opacity: 0; transform: translate(-50%, 16px) scale(.98); } to { opacity: 1; transform: translate(-50%, 0); } }
 @keyframes sortin { 0%, 15% { background: #fff; } 30%, 70% { background: #e3ece2; } 85%, 100% { background: #fff; } }
 @keyframes lockbar { from { transform: scaleX(1); } to { transform: scaleX(0); } }

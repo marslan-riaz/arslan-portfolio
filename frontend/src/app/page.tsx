@@ -2,10 +2,10 @@ import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Statement from "@/components/Statement";
 import Work from "@/components/Work";
-import AllProjects from "@/components/AllProjects";
 import Process from "@/components/Process";
 import Experience from "@/components/Experience";
 import Toolkit from "@/components/Toolkit";
+import MoreProjects from "@/components/MoreProjects";
 import Footer from "@/components/Footer";
 import AgentDock from "@/components/agent/AgentDock";
 import AgentPanel from "@/components/agent/AgentPanel";
@@ -24,10 +24,10 @@ export default function Home() {
         <Hero />
         <Statement />
         <Work />
-        <AllProjects />
         <Process />
         <Experience />
         <Toolkit />
+        <MoreProjects />
       </main>
       <Footer />
       <AgentDock />

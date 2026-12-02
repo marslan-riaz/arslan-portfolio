@@ -95,7 +95,7 @@ export default function Hero() {
                 </div>
                 <div className="fx max-w-[92%] leading-[1.5]" style={show(2)}>
                   Yes. At Reach Group he leads AI features: LLM integrations, semantic search and RAG assistants. This agent is
-                  one of them, built on Gemini with Cohere reranking.
+                  one of them: a model-agnostic, tool-calling loop with RAG and reranking.
                 </div>
                 <div className="fx flex flex-wrap gap-2" style={show(3)}>
                   <span className="tag-dark">Send Arslan a message</span>

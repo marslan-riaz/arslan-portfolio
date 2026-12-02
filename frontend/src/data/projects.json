@@ -4,8 +4,8 @@
       "name": "Portfolio AI Agent",
       "org": "Personal · Live on this site",
       "url": "#ai",
-      "description": "The agent on this page. A Gemini function-calling loop with three tools: a RAG search over my career data (Gemini embeddings, cosine search, Cohere rerank) so answers stay grounded, plus a tool that drafts and emails messages to me on a visitor's behalf (delivered via Resend). The visitor always stays in control of what is sent, and every action is validated and rate-limited server-side.",
-      "tools": ["Express.js", "Google Gemini", "Function calling", "RAG", "Cohere", "Next.js"],
+      "description": "The agent on this page. A model-agnostic, tool-calling agent loop with three tools: a RAG search over my career data (embeddings, cosine search, reranking) so answers stay grounded, plus a tool that drafts and emails messages to me on a visitor's behalf (delivered via Resend). The visitor always stays in control of what is sent, and every action is validated and rate-limited server-side.",
+      "tools": ["Express.js", "Any LLM", "Function calling", "RAG", "Reranking", "Next.js"],
       "tags": ["AI"]
     },
     {

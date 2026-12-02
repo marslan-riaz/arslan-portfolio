@@ -13,12 +13,12 @@
   ],
   "aiFocus": {
     "title": "AI & LLM Engineering",
-    "description": "Beyond classic full-stack work, I design and build AI-powered features: RAG pipelines, semantic search with vector databases, LLM API integrations (Gemini, OpenAI, Claude), function-calling agents, prompt engineering, and AI chat interfaces. The agent on this page is a live demo.",
+    "description": "Beyond classic full-stack work, I design and build AI-powered features: RAG pipelines, semantic search with vector databases, LLM integrations with any provider, hosted or open-source, function-calling agents, prompt engineering, and AI chat interfaces. The agent on this page is a live demo.",
     "capabilities": [
       "Retrieval-Augmented Generation (RAG) pipelines",
       "AI agents: function calling, tool use, human-in-the-loop actions",
       "Vector databases: Qdrant, Pinecone, MongoDB Atlas Vector Search",
-      "LLM integrations: Google Gemini, OpenAI, Anthropic Claude",
+      "LLM integrations: any provider, hosted or open-source models",
       "Embeddings, chunking & semantic search",
       "AI chat UX: streaming, history, citations",
       "Prompt engineering & evaluation"

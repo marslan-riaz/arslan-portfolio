@@ -3,7 +3,7 @@
     {
       "name": "AI & Machine Learning",
       "highlight": true,
-      "skills": ["RAG Systems", "Google Gemini", "OpenAI APIs", "Embeddings", "Qdrant", "Pinecone", "Vector Search", "Prompt Engineering", "LangChain"]
+      "skills": ["RAG Systems", "LLM APIs (any provider)", "AI Agents", "Embeddings", "Qdrant", "Pinecone", "Vector Search", "Prompt Engineering", "LangChain"]
     },
     {
       "name": "Frontend",

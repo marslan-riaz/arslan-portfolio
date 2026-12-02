@@ -20,7 +20,7 @@ type Entry =
   | { kind: "draft"; action: ProposedEmail; state: DraftState };
 
 const WELCOME = `Hi! I'm ${FIRST_NAME}'s AI agent. Ask me about his projects, skills or experience, or I can help you get in touch with him.`;
-const CHIPS = ["What has he built with AI?", "Is he open to roles?", `Ask ${FIRST_NAME} to call me back`];
+const CHIPS = ["What has he built with AI?", "Is he open to roles?", `Email ${FIRST_NAME} for me`];
 
 const newSessionId = () => Math.random().toString(36).slice(2) + Date.now().toString(36);
 
@@ -93,7 +93,7 @@ export default function AgentPanel() {
         const { answer, steps, pendingAction } = await askAgent(sessionId, text);
         const tools: Entry[] = steps
           .filter((s) => s.tool === "search_portfolio")
-          .map((s) => ({ kind: "tool", text: `↳ search_portfolio · ${s.query ?? s.label}` }));
+          .map((s) => ({ kind: "tool", text: `↳ Searched ${FIRST_NAME}'s career data for “${s.query ?? s.label}”` }));
         setEntries((e) => [
           // A new draft replaces any earlier one that wasn't sent.
           ...(pendingAction
@@ -117,7 +117,7 @@ export default function AgentPanel() {
     try {
       const result = await decideAction(sessionId, action.id, "confirm");
       setDraft(action.id, "settled");
-      if (result.status === "done") add({ kind: "tool", text: "↳ send_message · approved by visitor · delivered" });
+      if (result.status === "done") add({ kind: "tool", text: `↳ Message sent to ${FIRST_NAME}, approved by you` });
       add({ kind: "bot", text: result.message });
     } catch (err) {
       // Nothing was sent, so keep the draft open to try again.

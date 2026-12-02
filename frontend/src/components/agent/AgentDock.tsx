@@ -9,43 +9,63 @@ const FIRST_NAME = site.shortName.split(" ")[0];
 const QUESTIONS = home.dockQuestions;
 
 /**
- * Floating command bar at the bottom of the page, with a sage halo and a sample
- * question that rotates every 3.2s. Hidden while the panel is open (body.agent-open).
+ * Typewriter over the sample questions: hold the full question, delete it,
+ * type the next one. Returns the visible text. Static under reduced motion.
  */
-export default function AgentDock() {
-  const [qi, setQi] = useState(0);
+function useTypewriter(questions: string[]) {
+  const [text, setText] = useState(questions[0]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => {
-      if (document.body.classList.contains("agent-open")) return;
-      setQi((i) => (i + 1) % QUESTIONS.length);
-    }, 3200);
-    return () => clearInterval(id);
-  }, []);
+    let qi = 0;
+    let n = questions[0].length;
+    let dir = -1;
+    let timer: ReturnType<typeof setTimeout>;
+
+    const step = () => {
+      const q = questions[qi];
+      n += dir;
+      let wait = dir > 0 ? 45 : 22;
+      if (n >= q.length) {
+        dir = -1;
+        wait = 1800;
+      }
+      if (n <= 0) {
+        dir = 1;
+        qi = (qi + 1) % questions.length;
+        wait = 350;
+      }
+      setText(q.slice(0, Math.max(0, n)));
+      timer = setTimeout(step, wait);
+    };
+    timer = setTimeout(step, 2500);
+    return () => clearTimeout(timer);
+  }, [questions]);
+
+  return text;
+}
+
+/**
+ * Floating command bar at the bottom of the page: a dark pill inside a slowly
+ * rotating sage gradient border, with a typed-out sample question.
+ * Hidden while the panel is open (body.agent-open).
+ */
+export default function AgentDock() {
+  const question = useTypewriter(QUESTIONS);
 
   return (
     <button type="button" className="dock" aria-label={`Open ${FIRST_NAME}'s AI agent`} onClick={openAgent}>
-      <span className="dock-icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" />
-        </svg>
-      </span>
-      <span className="flex min-w-0 flex-1 flex-col items-start text-left leading-[1.25]">
-        <span className="dlabel mono">
-          <span className="dlabel-dot" />
-          {FIRST_NAME.toUpperCase()}&apos;S AI AGENT · ONLINE
+      <span className="dock-inner">
+        <span className="grid flex-none text-accent">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" />
+          </svg>
         </span>
-        {/* key remounts the span so the slide-in animation replays for each question */}
-        <span key={qi} className="dock-q qin">
-          {QUESTIONS[qi]}
+        <span className="min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap text-left text-[16px]">
+          <span>{question}</span>
+          <span className="caret text-accent">|</span>
         </span>
-      </span>
-      <span className="ask">
-        Ask
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-          <path d="M5 12h14M13 6l6 6-6 6" />
-        </svg>
+        <span className="ask">Ask my agent</span>
       </span>
     </button>
   );

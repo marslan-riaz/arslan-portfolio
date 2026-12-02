@@ -82,7 +82,7 @@ export default function Statement() {
       </svg>
       <div className="wrap">
         <h2 className="hd" ref={headline}>
-          From government portals to <span className="it">AI agents.</span>
+          From platforms millions use to <span className="it whitespace-nowrap">AI agents.</span>
         </h2>
         <div className="g2">
           <p className="muted m-0 max-w-[560px] text-[19px]">

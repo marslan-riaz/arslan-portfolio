@@ -13,7 +13,8 @@ const state = {
   selected: null,
   filter: 'all',
   running: false,
-  model: 'gemini-3.5-flash-lite',
+  // Shown in the header. Kept generic: the demo isn't tied to one model provider.
+  model: 'LLM',
   thresholds: FALLBACK_THRESHOLDS,
   startedAt: null,
   elapsed: 0,
@@ -591,7 +592,6 @@ async function runTriage() {
 
 function applyEvent(event, data) {
   if (event === 'start') {
-    if (data.model) state.model = data.model;
     if (data.thresholds) state.thresholds = data.thresholds;
     return;
   }
@@ -649,7 +649,6 @@ if (!inbox.ok) {
 } else {
   const payload = await inbox.json();
   state.emails = payload.emails;
-  state.model = payload.model || state.model;
   state.thresholds = payload.thresholds || state.thresholds;
   state.selected = state.emails[0]?.id ?? null;
   render();
