@@ -13,7 +13,7 @@ export const config = {
     gemini: {
       apiKey: process.env.GEMINI_API_KEY,
       // chatModel: process.env.GEMINI_CHAT_MODEL || "gemini-2.0-flash",
-      chatModel: process.env.GEMINI_CHAT_MODEL || "gemini-2.5-flash",
+      chatModel: process.env.GEMINI_CHAT_MODEL || "gemini-3.5-flash-lite", // higher free-tier quota than 2.5-flash (20/day)
       embeddingModel: process.env.GEMINI_EMBEDDING_MODEL || "gemini-embedding-001",
       embeddingDim: 768, // gemini-embedding-001, truncated via outputDimensionality
       temperature: 0.4,
@@ -26,6 +26,38 @@ export const config = {
     path: process.env.VECTOR_INDEX_PATH
       ? resolve(process.env.VECTOR_INDEX_PATH)
       : resolve(__dirname, "../data/vectors.json"),
+  },
+
+  agent: {
+    maxSteps: 5,               // model ↔ tool round-trips per message
+    maxOutputTokens: 2048,
+    actionTtlMinutes: 15,      // how long a proposed action waits for confirmation
+    perSession: { email: 1, call: 1 },
+    perDay: {
+      email: Number(process.env.AGENT_MAX_EMAILS_PER_DAY) || 20,
+      call: Number(process.env.AGENT_MAX_CALLS_PER_DAY) || 5,
+    },
+  },
+
+  // Who the agent contacts. Actions only ever reach the owner, never third parties.
+  owner: {
+    name: process.env.OWNER_NAME || "Arslan",
+    email: process.env.OWNER_EMAIL || "",
+    phone: process.env.OWNER_PHONE || "",
+  },
+
+  smtp: {
+    host: process.env.SMTP_HOST || "",
+    port: Number(process.env.SMTP_PORT) || 465,
+    user: process.env.SMTP_USER || "",
+    pass: process.env.SMTP_PASS || "",
+    from: process.env.MAIL_FROM || process.env.SMTP_USER || "",
+  },
+
+  twilio: {
+    accountSid: process.env.TWILIO_ACCOUNT_SID || "",
+    authToken: process.env.TWILIO_AUTH_TOKEN || "",
+    from: process.env.TWILIO_FROM_NUMBER || "",
   },
 
   rag: {

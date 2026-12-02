@@ -98,7 +98,7 @@ async function main() {
 
   saveIndex(points);
   console.log(`→ Wrote ${points.length} vectors to ${config.vectorStore.path}`);
-  console.log("✓ Ingestion complete. The chatbot now knows your latest content.");
+  console.log("✓ Ingestion complete. The agent now knows your latest content.");
 }
 
 main().catch((err) => {

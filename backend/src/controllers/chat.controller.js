@@ -1,4 +1,7 @@
-import { answerQuestion } from "../services/rag.service.js";
+import { runAgent, confirmAction } from "../services/agent.service.js";
+
+const sessionOf = (sessionId) =>
+  typeof sessionId === "string" && sessionId.length > 0 && sessionId.length <= 64 ? sessionId : null;
 
 export async function handleChat(req, res, next) {
   try {
@@ -9,9 +12,21 @@ export async function handleChat(req, res, next) {
     if (message.length > 1000) {
       return res.status(400).json({ error: "Message too long (max 1000 characters)." });
     }
-    const session = typeof sessionId === "string" && sessionId.length <= 64 ? sessionId : "anonymous";
-    const result = await answerQuestion(session, message.trim());
+    const result = await runAgent(sessionOf(sessionId) || "anonymous", message.trim());
     res.json(result);
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function handleAction(req, res, next) {
+  try {
+    const { sessionId, actionId, decision } = req.body || {};
+    const session = sessionOf(sessionId);
+    if (!session || typeof actionId !== "string" || !["confirm", "cancel"].includes(decision)) {
+      return res.status(400).json({ error: "sessionId, actionId and decision ('confirm' | 'cancel') are required." });
+    }
+    res.json(await confirmAction(session, actionId, decision));
   } catch (err) {
     next(err);
   }

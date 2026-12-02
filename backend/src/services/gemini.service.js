@@ -56,6 +56,9 @@ export async function withRetry(fn, { retries = 5, baseDelay = 1500 } = {}) {
       const status = err?.status ?? err?.code;
       const retryable = status === 429 || status === 503; // ← add 503
       if (!retryable || attempt === retries) throw err;
+      // Daily-quota 429s ask us to wait minutes; retrying just delays the error.
+      const hinted = Number(String(err?.message).match(/"retryDelay":\s*"(\d+)s"/)?.[1]);
+      if (hinted > 30) throw err;
       const delay = baseDelay * 2 ** attempt + Math.random() * 500;
       console.warn(`Gemini ${status} — retrying in ${Math.round(delay)}ms (attempt ${attempt + 1}/${retries})`);
       await new Promise((r) => setTimeout(r, delay));

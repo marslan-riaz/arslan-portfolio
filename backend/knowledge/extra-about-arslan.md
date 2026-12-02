@@ -1,6 +1,6 @@
 # Extra knowledge about Muhammad Arslan Riaz
 
-Add anything here that isn't on the website but the AI assistant should know —
+Add anything here that isn't on the website but the AI agent should know —
 career stories, achievements, FAQs, availability, salary expectations policy, etc.
 Each markdown file in this folder is ingested into the vector database.
 
