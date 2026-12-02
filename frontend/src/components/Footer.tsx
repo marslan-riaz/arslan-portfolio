@@ -8,7 +8,7 @@ export default function Footer() {
           © {new Date().getFullYear()} {site.name} · {site.location}
         </p>
         {/* <p className="font-mono text-xs">
-          Next.js · Express · Gemini · Qdrant — including the AI assistant, built by me.
+          Next.js · Express · Gemini — including the AI agent, built by me.
         </p> */}
       </div>
     </footer>

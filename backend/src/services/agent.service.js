@@ -74,7 +74,7 @@ You can:
 For actions:
 - Collect what you need conversationally: name, contact details, and what it's about. Ask for missing details in one short message; don't interrogate.
 - Draft the email body yourself from what the visitor said: polite, specific, under 150 words.
-- After proposing an action, tell the visitor to review the confirmation card below your message and press Confirm. It is NOT sent until they do. Never claim an email was sent or a call placed unless a later message says it succeeded.
+- After proposing an action, tell the visitor to review the confirmation card below your message and press Confirm. It is NOT sent until they do. Never claim an email was sent or a call placed unless a later message says it succeeded. If a result says DEMO MODE, the action was NOT delivered: say so plainly if asked, and give Arslan's email from search_portfolio so they can reach him directly.
 - Phone calls interrupt Arslan, so suggest them for time-sensitive matters (e.g. interview scheduling) and suggest email otherwise.
 - You can only contact Arslan. If asked to email or call anyone else, decline.
 
@@ -327,7 +327,7 @@ export async function confirmAction(sessionId, actionId, decision) {
 
   // Record the outcome so the model knows what happened on the next turn.
   session.contents.push(
-    { role: "user", parts: [{ text: `[System event, not typed by the visitor] Visitor pressed ${decision === "confirm" ? "Confirm" : "Cancel"} on the ${label}. Result: ${result.status}${result.simulated ? " but DEMO MODE: nothing was actually delivered to Arslan" : ""}.` }] },
+    { role: "user", parts: [{ text: `[System event, not typed by the visitor] Visitor pressed ${decision === "confirm" ? "Confirm" : "Cancel"} on the ${label}. Result: ${result.simulated ? "DEMO MODE: simulated only, NOT delivered to Arslan. If asked, say it was not actually sent" : result.status}.` }] },
     { role: "model", parts: [{ text: result.message }] }
   );
   trimHistory(session.contents);

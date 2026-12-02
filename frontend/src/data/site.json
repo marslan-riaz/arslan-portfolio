@@ -2,7 +2,7 @@
   "name": "Muhammad Arslan Riaz",
   "shortName": "Arslan Riaz",
   "title": "Senior Software Engineer · Full Stack & AI",
-  "tagline": "I build production-grade web platforms and AI-powered systems — from government portals serving millions to RAG chatbots like the one on this site.",
+  "tagline": "I build production-grade web platforms and AI-powered systems — from government portals serving millions to AI agents like the one on this site.",
   "location": "Abu Dhabi, United Arab Emirates",
   "email": "arslanriaz152@gmail.com",
   "phone": "+971567379531",
@@ -14,11 +14,11 @@
     { "label": "Skills", "href": "#skills" },
     { "label": "Experience", "href": "#experience" },
     { "label": "Projects", "href": "#projects" },
-    { "label": "AI Assistant", "href": "#ai" },
+    { "label": "AI Agent", "href": "#ai" },
     { "label": "Contact", "href": "#contact" }
   ],
   "seo": {
     "title": "Muhammad Arslan Riaz — Full Stack & AI Engineer",
-    "description": "Senior Software Engineer in Abu Dhabi with 8+ years across MERN, Next.js, NestJS, AWS and applied AI. Ask my RAG-powered AI assistant anything about my work."
+    "description": "Senior Software Engineer in Abu Dhabi with 8+ years across MERN, Next.js, NestJS, AWS and applied AI. Ask my AI agent about my work, or have it email or call me for you."
   }
 }

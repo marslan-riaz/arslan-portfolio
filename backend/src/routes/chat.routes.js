@@ -9,7 +9,7 @@ const chatLimiter = rateLimit({
   max: 10, // 10 questions per minute per IP
   standardHeaders: true,
   legacyHeaders: false,
-  message: { error: "Too many requests — please slow down a little." },
+  message: { code: "slow_down", error: "You're sending messages a little fast. Please wait a moment and try again." },
 });
 
 const actionLimiter = rateLimit({

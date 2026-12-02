@@ -1,6 +1,6 @@
-# Muhammad Arslan Riaz — Portfolio with RAG AI Assistant
+# Muhammad Arslan Riaz — Portfolio with an AI Agent
 
-A corporate-professional portfolio built with **Next.js 14**, featuring a live **RAG chatbot** powered by an **Express.js** backend, **Google Gemini** and a file-based vector index.
+A corporate-professional portfolio built with **Next.js 14**, featuring a live **AI agent** (RAG search + email/phone actions) powered by an **Express.js** backend, **Google Gemini** and a file-based vector index.
 
 ```
 arslan-portfolio/
@@ -12,32 +12,38 @@ arslan-portfolio/
 │   │   ├── experience.json    jobs + education
 │   │   └── projects.json      featured + more projects
 │   ├── src/components/        one component per section
-│   │   └── chat/ChatWidget.tsx  floating RAG chat UI
+│   │   └── chat/ChatWidget.tsx  floating agent chat UI + confirmation cards
 │   ├── src/lib/chatBus.ts     lets any button open the chat
 │   └── public/                CV pdf, images
 │
-└── backend/                   Express RAG API
+└── backend/                   Express agent API
     ├── src/
     │   ├── index.js           server entry
     │   ├── config.js          ★ all settings (models, topK, rate limits)
-    │   ├── routes/            /api/chat (rate-limited)
+    │   ├── routes/            /api/chat, /api/chat/actions (rate-limited)
     │   ├── controllers/       request validation
     │   ├── services/
-    │   │   ├── gemini.service.js   embeddings + generation
+    │   │   ├── agent.service.js    function-calling loop, tools, confirmations
+    │   │   ├── notify.service.js   email (SMTP) + phone calls (Twilio)
+    │   │   ├── gemini.service.js   Gemini client + embeddings
     │   │   ├── vectorStore.service.js   file-backed vector store (data/vectors.json)
-    │   │   └── rag.service.js      retrieval → prompt → answer + history
+    │   │   └── rag.service.js      retrieval: embed → search → rerank
     │   ├── middleware/        error handler
     │   └── utils/chunker.js   text chunking
     ├── scripts/ingest.js      ★ builds the knowledge base
-    └── knowledge/*.md         ★ extra free-text knowledge for the bot
+    └── knowledge/*.md         ★ extra free-text knowledge for the agent
 ```
 
-## How the RAG pipeline works
+## How the agent works
 
 1. **Ingest** (`npm run ingest`): reads the *same JSON files that render the website* plus any markdown in `backend/knowledge/`, converts them to natural-language documents, chunks them, embeds each chunk with Gemini `text-embedding-004`, and writes the vectors to `backend/data/vectors.json` (commit this file — it ships with the backend).
-2. **Ask**: the chat widget POSTs to `/api/chat`. The backend embeds the question, retrieves the top-5 most similar chunks from the in-memory index (cosine similarity), builds a grounded system prompt, and asks `gemini-2.0-flash` to answer **only from that context**. Per-session chat history is kept in memory.
+2. **Ask**: the chat widget POSTs to `/api/chat`, which runs an **agent**: a Gemini function-calling loop (`backend/src/services/agent.service.js`) with three tools:
+   - `search_portfolio`: RAG retrieval (Gemini embedding → cosine search → Cohere rerank). The agent answers only from what it returns.
+   - `send_email_to_arslan`: emails the owner on a visitor's behalf (SMTP via nodemailer, Reply-To set to the visitor).
+   - `request_phone_call`: phones the owner via Twilio and reads out the visitor's callback request, plus an email record.
+3. **Confirm**: action tools never run on the model's say-so. The server stores a *proposed* action and the widget shows a confirmation card; only the visitor's Confirm click (`POST /api/chat/actions`) executes it. Actions can only ever reach the owner, are validated server-side, expire after 15 minutes, and are capped per conversation, per day and per IP. Without SMTP/Twilio credentials they run in a clearly labelled demo mode.
 
-Because the knowledge base is generated from the website's own data files, **updating your portfolio updates your chatbot** — just re-run the ingest script.
+Because the knowledge base is generated from the website's own data files, **updating your portfolio updates your agent** — just re-run the ingest script.
 
 ## Setup
 
@@ -48,7 +54,7 @@ No vector database to run: embeddings are stored in `backend/data/vectors.json` 
 ```bash
 cd backend
 npm install
-cp .env.example .env       # add your GEMINI_API_KEY (free: https://aistudio.google.com/apikey)
+cp .env.example .env       # add GEMINI_API_KEY; optionally OWNER_*/SMTP_*/TWILIO_* for live actions
 npm run ingest             # build the knowledge base (run again after content changes)
 npm run dev                # http://localhost:4000
 ```
@@ -71,11 +77,11 @@ npm run dev                  # http://localhost:3000
 | Skills                       | `frontend/src/data/skills.json`                  |
 | Jobs / education             | `frontend/src/data/experience.json`              |
 | Projects                     | `frontend/src/data/projects.json`                |
-| What the chatbot knows extra | add `.md` files in `backend/knowledge/`          |
+| What the agent knows extra   | add `.md` files in `backend/knowledge/`          |
 | Colors / fonts               | `frontend/tailwind.config.ts` + `src/app/layout.tsx` |
 | LLM model, topK, rate limit  | `backend/src/config.js`                          |
 
-**After any content change**, run `cd backend && npm run ingest` so the chatbot learns it.
+**After any content change**, run `cd backend && npm run ingest` so the agent learns it.
 
 ## Deployment
 
@@ -91,7 +97,13 @@ npm run dev                  # http://localhost:3000
 ```
 Response:
 ```json
-{ "answer": "…", "sources": ["project: Portfolio AI Assistant", "ai-expertise"] }
+{ "answer": "…", "sources": ["project: Portfolio AI Agent"], "steps": [{ "tool": "search_portfolio", "label": "…" }], "pendingAction": null }
 ```
+
+`POST /api/chat/actions`
+```json
+{ "sessionId": "abc123", "actionId": "…", "decision": "confirm" }
+```
+Response: `{ "status": "done" | "cancelled" | "failed" | "expired", "message": "…" }`
 
 `GET /health` → `{ "status": "ok" }`

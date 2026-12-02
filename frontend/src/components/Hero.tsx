@@ -27,7 +27,7 @@ export default function Hero() {
               onClick={() => openChat()}
               className="rounded-md bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
             >
-              Ask my AI assistant
+              Talk to my AI agent
             </button>
             <a
               href="#projects"

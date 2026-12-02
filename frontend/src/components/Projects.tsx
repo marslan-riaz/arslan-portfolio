@@ -23,7 +23,7 @@ export default function Projects() {
       id="projects"
       eyebrow="Selected work"
       title="Projects"
-      subtitle="From government platforms serving millions to the AI assistant running on this page."
+      subtitle="From government platforms serving millions to the AI agent running on this page."
     >
       <div className="grid gap-6 md:grid-cols-2">
         {projects.featured.map((p) => (
