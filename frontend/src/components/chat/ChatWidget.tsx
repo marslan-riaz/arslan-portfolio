@@ -8,7 +8,7 @@ type Step = { tool: string; label: string };
 type ActionStatus = "pending" | "working" | "done" | "cancelled" | "failed" | "expired" | "replaced";
 type PendingAction = {
   id: string;
-  type: "email" | "call";
+  type: "email";
   /** "draft": the visitor sends it from their own email app; otherwise the server sends it on Confirm. */
   delivery?: "draft";
   details: Record<string, string>;
@@ -28,8 +28,6 @@ const ACTION_API_URL = new URL("/api/chat/actions", API_BASE).href;
 const FIELD_LABELS: Record<string, string> = {
   senderName: "From",
   senderEmail: "Reply to",
-  callerName: "Name",
-  callbackNumber: "Call back on",
   company: "Company",
   subject: "Subject",
   message: "Message",
@@ -308,13 +306,12 @@ function ActionCard({
   action: PendingAction;
   onDecide: (a: PendingAction, d: "confirm" | "cancel") => void;
 }) {
-  const isEmail = action.type === "email";
   const status = action.status ?? "pending";
   const fields = Object.entries(action.details).filter(([, v]) => v);
   const badge: Record<ActionStatus, string> = {
     pending: "Needs your confirmation",
-    working: isEmail ? "Sending…" : "Calling…",
-    done: isEmail ? "Sent" : "Call placed",
+    working: "Sending…",
+    done: "Sent",
     cancelled: "Cancelled",
     failed: "Failed",
     expired: "Expired",
@@ -324,7 +321,7 @@ function ActionCard({
   return (
     <div className="mt-2 w-[85%] rounded-xl border border-line bg-white p-3.5 text-sm shadow-sm">
       <div className="mb-2 flex items-center justify-between gap-2">
-        <p className="font-display font-semibold text-ink">{isEmail ? "Email to Arslan" : "Call Arslan"}</p>
+        <p className="font-display font-semibold text-ink">Email to {FIRST_NAME}</p>
         <span
           className={`rounded-full px-2 py-0.5 font-mono text-[10px] ${
             status === "done"
@@ -352,7 +349,7 @@ function ActionCard({
             disabled={status === "working"}
             className="flex-1 rounded-lg bg-brand px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-50"
           >
-            {status === "working" ? badge.working : isEmail ? "Confirm & send" : "Confirm & call"}
+            {status === "working" ? badge.working : "Confirm & send"}
           </button>
           <button
             onClick={() => onDecide(action, "cancel")}

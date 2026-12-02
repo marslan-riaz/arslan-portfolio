@@ -1,5 +1,5 @@
 /**
- * Outbound actions: email and phone call to the portfolio owner.
+ * Outbound email to the portfolio owner, via Resend or SMTP.
  *
  * Both always target the owner (config.owner); visitors never choose the
  * recipient, so the agent cannot be used to message third parties.
@@ -22,11 +22,30 @@ function getTransporter() {
   return transporter;
 }
 
-export const emailConfigured = () =>
-  Boolean(config.smtp.host && config.smtp.user && config.smtp.pass && config.owner.email);
+const resendConfigured = () => Boolean(config.resend.apiKey);
+const smtpConfigured = () => Boolean(config.smtp.host && config.smtp.user && config.smtp.pass);
 
-export const callConfigured = () =>
-  Boolean(config.twilio.accountSid && config.twilio.authToken && config.twilio.from && config.owner.phone);
+export const emailConfigured = () => Boolean(config.owner.email && (resendConfigured() || smtpConfigured()));
+export const emailProvider = () => (resendConfigured() ? "Resend" : smtpConfigured() ? "SMTP" : null);
+
+async function sendViaResend({ subject, text, replyTo }) {
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${config.resend.apiKey}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: config.resend.from,
+      to: [config.owner.email],
+      subject,
+      text,
+      ...(replyTo ? { reply_to: replyTo } : {}),
+    }),
+  });
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw new Error(`Resend ${res.status}: ${body.message || "send failed"}`);
+  }
+}
+
 
 const line = (label, value) => (value ? `${label}: ${value}\n` : "");
 
@@ -44,61 +63,20 @@ export async function emailOwner({ senderName, senderEmail, company, subject, me
     return { delivered: false, simulated: true };
   }
 
-  await getTransporter().sendMail({
-    from: `"Portfolio Agent" <${config.smtp.from}>`,
-    to: config.owner.email,
-    replyTo: `"${senderName.replace(/"/g, "")}" <${senderEmail}>`,
-    subject: `[Portfolio] ${subject}`,
-    text,
-  });
-  return { delivered: true, simulated: false };
-}
+  // Reply-To is the visitor, so Arslan can just press Reply. Omitted for system records.
+  const replyTo = senderEmail ? `"${senderName.replace(/"/g, "")}" <${senderEmail}>` : undefined;
+  const fullSubject = `[Portfolio] ${subject}`;
 
-const xmlEscape = (s) =>
-  String(s).replace(/[<>&"']/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&apos;" })[c]);
-
-/** Read a phone number digit by digit so text-to-speech doesn't say "nine billion…". */
-const speakDigits = (num) => num.replace(/\D/g, "").split("").join(" ");
-
-/** Phone the owner and read out the visitor's callback request. */
-export async function callOwner({ callerName, callbackNumber, company, reason, preferredTime }) {
-  const spoken =
-    `Hello ${config.owner.name}, this is your portfolio agent with a callback request. ` +
-    `${callerName}${company ? ` from ${company}` : ""} would like to speak with you about: ${reason}. ` +
-    (preferredTime ? `Preferred time: ${preferredTime}. ` : "") +
-    `Their number is ${speakDigits(callbackNumber)}.`;
-
-  // Also email the details so there is a written record of the request.
-  const emailRecord = emailOwner({
-    senderName: callerName,
-    senderEmail: config.smtp.from || "no-reply@example.com",
-    company,
-    subject: `Callback request from ${callerName}`,
-    message: `${callerName} asked for a call back.\nNumber: ${callbackNumber}\n${line("Preferred time", preferredTime)}Reason: ${reason}`,
-  }).catch((err) => console.error("[notify] callback email failed:", err.message));
-
-  if (!callConfigured()) {
-    console.log("[demo] calls not configured — would say:\n" + spoken);
-    await emailRecord;
-    return { delivered: false, simulated: true };
-  }
-
-  const say = `<Say voice="Polly.Joanna">${xmlEscape(spoken)}</Say>`;
-  const twiml = `<Response>${say}<Pause length="1"/><Say voice="Polly.Joanna">Repeating.</Say>${say}</Response>`;
-  const { accountSid, authToken, from } = config.twilio;
-
-  const res = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${accountSid}/Calls.json`, {
-    method: "POST",
-    headers: {
-      Authorization: "Basic " + Buffer.from(`${accountSid}:${authToken}`).toString("base64"),
-      "Content-Type": "application/x-www-form-urlencoded",
-    },
-    body: new URLSearchParams({ To: config.owner.phone, From: from, Twiml: twiml }),
-  });
-  await emailRecord;
-  if (!res.ok) {
-    const body = await res.json().catch(() => ({}));
-    throw new Error(`Twilio ${res.status}: ${body.message || "call failed"}`);
+  if (resendConfigured()) {
+    await sendViaResend({ subject: fullSubject, text, replyTo });
+  } else {
+    await getTransporter().sendMail({
+      from: `"Portfolio Agent" <${config.smtp.from}>`,
+      to: config.owner.email,
+      replyTo,
+      subject: fullSubject,
+      text,
+    });
   }
   return { delivered: true, simulated: false };
 }

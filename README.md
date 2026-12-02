@@ -1,6 +1,6 @@
 # Muhammad Arslan Riaz — Portfolio with an AI Agent
 
-A corporate-professional portfolio built with **Next.js 14**, featuring a live **AI agent** (RAG search + email/phone actions) powered by an **Express.js** backend, **Google Gemini** and a file-based vector index.
+A corporate-professional portfolio built with **Next.js 14**, featuring a live **AI agent** (RAG search + emailing the owner) powered by an **Express.js** backend, **Google Gemini** and a file-based vector index.
 
 ```
 arslan-portfolio/
@@ -24,7 +24,7 @@ arslan-portfolio/
     │   ├── controllers/       request validation
     │   ├── services/
     │   │   ├── agent.service.js    function-calling loop, tools, confirmations
-    │   │   ├── notify.service.js   email (SMTP) + phone calls (Twilio)
+    │   │   ├── notify.service.js   email via Resend (or SMTP)
     │   │   ├── gemini.service.js   Gemini client + embeddings
     │   │   ├── vectorStore.service.js   file-backed vector store (data/vectors.json)
     │   │   └── rag.service.js      retrieval: embed → search → rerank
@@ -37,11 +37,10 @@ arslan-portfolio/
 ## How the agent works
 
 1. **Ingest** (`npm run ingest`): reads the *same JSON files that render the website* plus any markdown in `backend/knowledge/`, converts them to natural-language documents, chunks them, embeds each chunk with Gemini `text-embedding-004`, and writes the vectors to `backend/data/vectors.json` (commit this file — it ships with the backend).
-2. **Ask**: the chat widget POSTs to `/api/chat`, which runs an **agent**: a Gemini function-calling loop (`backend/src/services/agent.service.js`) with three tools:
+2. **Ask**: the chat widget POSTs to `/api/chat`, which runs an **agent**: a Gemini function-calling loop (`backend/src/services/agent.service.js`) with two tools:
    - `search_portfolio`: RAG retrieval (Gemini embedding → cosine search → Cohere rerank). The agent answers only from what it returns.
-   - `send_email_to_arslan`: emails the owner on a visitor's behalf (SMTP via nodemailer, Reply-To set to the visitor).
-   - `request_phone_call`: phones the owner via Twilio and reads out the visitor's callback request, plus an email record.
-3. **Confirm**: action tools never run on the model's say-so. The server stores a *proposed* action and the widget shows a confirmation card; only the visitor's Confirm click (`POST /api/chat/actions`) executes it. Actions can only ever reach the owner, are validated server-side, expire after 15 minutes, and are capped per conversation, per day and per IP. Without SMTP credentials the agent drafts the email instead and the visitor sends it from their own email app ("Open in email app" / Copy); without Twilio the call tool is hidden and the agent offers an email asking for a call back. Nothing is ever faked as sent.
+   - `send_email_to_arslan`: emails the owner on a visitor's behalf (Resend, or SMTP via nodemailer; Reply-To set to the visitor). Call-back requests are sent as an email with the visitor's number.
+3. **Confirm**: action tools never run on the model's say-so. The server stores a *proposed* action and the widget shows a confirmation card; only the visitor's Confirm click (`POST /api/chat/actions`) executes it. Actions can only ever reach the owner, are validated server-side, expire after 15 minutes, and are capped per conversation, per day and per IP. Without email credentials (`RESEND_API_KEY` or SMTP) the agent drafts the email instead and the visitor sends it from their own email app ("Open in email app" / Copy). Nothing is ever faked as sent.
 
 Because the knowledge base is generated from the website's own data files, **updating your portfolio updates your agent** — just re-run the ingest script.
 
@@ -54,7 +53,7 @@ No vector database to run: embeddings are stored in `backend/data/vectors.json` 
 ```bash
 cd backend
 npm install
-cp .env.example .env       # add GEMINI_API_KEY; optionally OWNER_*/SMTP_*/TWILIO_* for live actions
+cp .env.example .env       # add GEMINI_API_KEY; optionally OWNER_EMAIL + RESEND_API_KEY to send emails
 npm run ingest             # build the knowledge base (run again after content changes)
 npm run dev                # http://localhost:4000
 ```

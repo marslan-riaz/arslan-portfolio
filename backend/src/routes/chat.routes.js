@@ -14,7 +14,7 @@ const chatLimiter = rateLimit({
 
 const actionLimiter = rateLimit({
   windowMs: 60 * 60 * 1000,
-  max: 5, // confirmed emails/calls per hour per IP
+  max: 5, // confirmed emails per hour per IP
   standardHeaders: true,
   legacyHeaders: false,
   message: { status: "failed", message: "Too many requests from your network. Please try again later." },

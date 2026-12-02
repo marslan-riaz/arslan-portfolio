@@ -32,10 +32,9 @@ export const config = {
     maxSteps: 5,               // model ↔ tool round-trips per message
     maxOutputTokens: 2048,
     actionTtlMinutes: 15,      // how long a proposed action waits for confirmation
-    perSession: { email: 1, call: 1 },
+    perSession: { email: 1 },
     perDay: {
       email: Number(process.env.AGENT_MAX_EMAILS_PER_DAY) || 20,
-      call: Number(process.env.AGENT_MAX_CALLS_PER_DAY) || 5,
     },
   },
 
@@ -43,7 +42,13 @@ export const config = {
   owner: {
     name: process.env.OWNER_NAME || "Arslan",
     email: process.env.OWNER_EMAIL || "",
-    phone: process.env.OWNER_PHONE || "",
+  },
+
+  // Email via Resend (preferred when RESEND_API_KEY is set), otherwise SMTP.
+  resend: {
+    apiKey: process.env.RESEND_API_KEY || "",
+    // onboarding@resend.dev works without a domain, but only delivers to your Resend account's own email.
+    from: process.env.RESEND_FROM || "Portfolio Agent <onboarding@resend.dev>",
   },
 
   smtp: {
@@ -54,11 +59,6 @@ export const config = {
     from: process.env.MAIL_FROM || process.env.SMTP_USER || "",
   },
 
-  twilio: {
-    accountSid: process.env.TWILIO_ACCOUNT_SID || "",
-    authToken: process.env.TWILIO_AUTH_TOKEN || "",
-    from: process.env.TWILIO_FROM_NUMBER || "",
-  },
 
   rag: {
     topK: 20,//5,            // chunks retrieved per question
